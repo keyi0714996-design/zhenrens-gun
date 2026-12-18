@@ -1,0 +1,135 @@
+{
+  "GunType": "CurvedLauncher",
+  "Magazine": 1,
+  "RPM": 60,
+  "EmptyReloadTime": 50,
+  "NormalReloadTime": 50,
+  "ActionSteps": [
+    {
+      "Timeline": "RELOAD_EMPTY",
+      "Progress": 0.16,
+      "Action": "CLOSE_STRIKE",
+      "Value": false
+    }
+  ],
+  "DrawTime": 12,
+  "ZoomTime": 6,
+  "Damage": 60,
+  "Gravity": 0.0245,
+  "Velocity": 15,
+  "Spread": 0.35,
+  "RecoilX": 0.001,
+  "RecoilY": 0.005,
+  "RecoilForce": 0.08,
+  "Weight": 4,
+  "Projectile": {
+    "Type": "junran_projectiles:spear",
+    "Data": {
+      "Ammo": "junran_hd2:s11_ammo",
+      "Owner": "@sbw:owner"
+    }
+  },
+  "ProjectileBone": "gas_spear",
+  "AmmoType": [
+    {
+      "Ammo": "junran_hd2:s11_ammo",
+      "Projectile": {
+        "Type": "junran_projectiles:spear",
+        "Data": {
+          "Ammo": "junran_hd2:s11_ammo",
+          "Owner": "@sbw:owner"
+        }
+      },
+      "ProjectileBone": "gas_spear"
+    },
+    {
+      "Ammo": "junran_hd2:s11_smoke_ammo",
+      "Projectile": {
+        "Type": "junran_projectiles:spear",
+        "Data": {
+          "Ammo": "junran_hd2:s11_smoke_ammo",
+          "Owner": "@sbw:owner"
+        }
+      },
+      "ProjectileBone": "smoke_spear"
+    },
+    {
+      "Ammo": "junran_hd2:s11_impact_ammo",
+      "Projectile": {
+        "Type": "junran_projectiles:spear",
+        "Data": {
+          "Ammo": "junran_hd2:s11_impact_ammo",
+          "Owner": "@sbw:owner"
+        }
+      },
+      "ProjectileBone": "impact_spear"
+    },
+    {
+      "Ammo": "junran_hd2:s11_delayed_ammo",
+      "Projectile": {
+        "Type": "junran_projectiles:spear",
+        "Data": {
+          "Ammo": "junran_hd2:s11_delayed_ammo",
+          "Owner": "@sbw:owner"
+        }
+      },
+      "ProjectileBone": "delayed_spear"
+    },
+    {
+      "Ammo": "junran_hd2:s11_tether_ammo",
+      "Projectile": {
+        "Type": "junran_projectiles:spear",
+        "Data": {
+          "Ammo": "junran_hd2:s11_tether_ammo",
+          "Owner": "@sbw:owner"
+        }
+      },
+      "ProjectileBone": "tether_spear",
+      "Damage": 0
+    },
+    {
+      "Ammo": "junran_hd2:s11_plain_ammo",
+      "Projectile": {
+        "Type": "junran_projectiles:spear",
+        "Data": {
+          "Ammo": "junran_hd2:s11_plain_ammo",
+          "Owner": "@sbw:owner"
+        }
+      },
+      "ProjectileBone": "plain_spear"
+    }
+  ],
+  "AvailableAttachments": {
+    "Scope": [
+      "junran_hd2:s11_optic",
+      "superbwarfare:scope_aimpoint_t2",
+      "superbwarfare:scope_coyote",
+      "superbwarfare:scope_eotech_551",
+      "superbwarfare:scope_acog",
+      "superbwarfare:scope_elcan_4x"
+    ],
+    "Grip": [
+      "superbwarfare:vertical_grip",
+      "superbwarfare:grip_vertical_pineapple",
+      "superbwarfare:grip_rectangle_vertical",
+      "superbwarfare:triangle_grip"
+    ],
+    "Charm": [
+      "#superbwarfare:attachment/charm"
+    ],
+    "LowerRail": [
+      "junran_hd2:s11_reel"
+    ]
+  },
+  "Icon": "junran_hd2:textures/gun_icon/s11.png",
+  "SoundInfo": {
+    "Fire1P": "junran_hd2:s11.fire",
+    "Fire3P": "junran_hd2:s11.fire",
+    "Fire3PFar": "junran_hd2:s11.fire",
+    "Fire3PVeryFar": "junran_hd2:s11.fire",
+    "ReloadNormal": "junran_hd2:s11.reload",
+    "ReloadEmpty": "junran_hd2:s11.reload"
+  },
+  "Headshot": 3,
+  "BypassesArmor": 1.0
+}

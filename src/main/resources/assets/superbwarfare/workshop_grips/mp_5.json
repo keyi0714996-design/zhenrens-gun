@@ -1,0 +1,11 @@
+{
+  "poseTemplate": "smg",
+  "length": 17.75,
+  "main": "xiajixia",
+  "support": "oem_hand_guard",
+  "stock": "oem_stock_standard",
+  "slidingStock": "oem_stock_light",
+  "sliderBone": "bone27",
+  "travel": 4.0,
+  "sizeClass": "smg"
+}

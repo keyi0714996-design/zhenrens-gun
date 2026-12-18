@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "junran_hd2:shield_harness",
+      "required": false
+    },
+    {
+      "id": "junran_hd2:cremator_pack",
+      "required": false
+    }
+  ]
+}

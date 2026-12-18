@@ -1,0 +1,45 @@
+{
+  "loader": "neoforge:obj",
+  "model": "junran_gun_workshop:models/item/cowboy_holster.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "textures": {
+    "particle": "junran_gun_workshop:item/cowboy_hide"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        -62,
+        -10
+      ],
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "thirdperson_righthand": {
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    }
+  },
+  "gui_light": "side"
+}

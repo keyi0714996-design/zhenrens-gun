@@ -1,0 +1,16 @@
+{
+  "magazine.clack": {
+    "sounds": [
+      "junran_gun_workshop:magazine/clack1",
+      "junran_gun_workshop:magazine/clack2",
+      "junran_gun_workshop:magazine/clack3"
+    ]
+  },
+  "magazine.muted": {
+    "sounds": [
+      "junran_gun_workshop:magazine/muted1",
+      "junran_gun_workshop:magazine/muted2",
+      "junran_gun_workshop:magazine/muted3"
+    ]
+  }
+}

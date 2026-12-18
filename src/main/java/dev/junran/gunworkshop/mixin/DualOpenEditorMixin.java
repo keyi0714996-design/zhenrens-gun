@@ -1,0 +1,6 @@
+package dev.junran.gunworkshop.mixin;
+import org.spongepowered.asm.mixin.*;import org.spongepowered.asm.mixin.injection.*;import net.minecraft.world.item.ItemStack;import dev.junran.gunworkshop.DualPistols;
+import net.minecraft.world.entity.player.Player;import net.minecraft.world.InteractionHand;import net.minecraft.client.gui.screens.Screen;import com.atsuishio.superbwarfare.item.ItemScreenProvider;
+@Mixin(value=com.atsuishio.superbwarfare.event.ClickEventHandler.class,remap=false) abstract class DualOpenEditorMixin {
+ @Redirect(method="onKeyPressed",at=@At(value="INVOKE",target="Lcom/atsuishio/superbwarfare/item/ItemScreenProvider;getItemScreen(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/client/gui/screens/Screen;")) private Screen workshop$rightOpen(ItemScreenProvider provider,ItemStack stack,Player p,InteractionHand hand){if(DualPistols.paired(p)&&DualPistols.edit(p).getItem() instanceof ItemScreenProvider right)return right.getItemScreen(DualPistols.edit(p),p,DualPistols.side(p,true));return provider.getItemScreen(stack,p,hand);}
+}

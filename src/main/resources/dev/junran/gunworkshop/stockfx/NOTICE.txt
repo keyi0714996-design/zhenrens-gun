@@ -1,0 +1,5 @@
+Timeless and Classics Guns Zero, default muzzle effects. Original, unmodified assets.
+Artists credited upstream: NekoCrane, Receke, Pos_2333. TaCZ team / MCModderAnchor.
+Source: https://github.com/MCModderAnchor/TACZ/tree/0c18675405838eae703d71a87d553a0f111220a4/src/main/resources/assets/tacz/custom/tacz_default_gun/assets/tacz
+Asset license: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International. https://creativecommons.org/licenses/by-nc-nd/4.0/
+Used as lookup defaults only when a loaded pack references the upstream built-in effects.

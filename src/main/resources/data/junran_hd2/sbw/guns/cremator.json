@@ -1,0 +1,24 @@
+{
+  "GunType": "Special",
+  "Magazine": 1,
+  "AmmoCostPerShoot": 0,
+  "ProjectileAmount": 1,
+  "RPM": 300,
+  "AvailableFireModes": [
+    "Auto",
+    "Semi"
+  ],
+  "DefaultFireMode": "Auto",
+  "DrawTime": 8,
+  "Damage": 0,
+  "RecoilX": 0,
+  "RecoilY": 0,
+  "RecoilForce": 0,
+  "AutoReload": false,
+  "ReloadTypes": [],
+  "Icon": "junran_hd2:textures/gun_icon/cremator.png",
+  "AmmoType": "minecraft:blaze_powder",
+  "Weight": 8,
+  "ArmPose": "Item",
+  "ZoomTime": 12
+}

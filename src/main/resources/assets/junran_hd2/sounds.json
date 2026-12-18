@@ -1,0 +1,37 @@
+{
+  "s11.fire": {
+    "sounds": [
+      "junran_hd2:s11/harpoongun_shoot"
+    ]
+  },
+  "s11.reload": {
+    "sounds": [
+      "junran_hd2:s11/reload"
+    ]
+  },
+  "s11.reel": {
+    "sounds": [
+      "junran_hd2:s11/rope_in"
+    ]
+  },
+  "cremator.start": {
+    "sounds": [
+      "junran_hd2:cremator/start"
+    ]
+  },
+  "cremator.loop": {
+    "sounds": [
+      "junran_hd2:cremator/loop"
+    ]
+  },
+  "cremator.end": {
+    "sounds": [
+      "junran_hd2:cremator/end"
+    ]
+  },
+  "cremator.pulse": {
+    "sounds": [
+      "junran_hd2:cremator/pulse"
+    ]
+  }
+}

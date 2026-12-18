@@ -1,0 +1,8 @@
+{
+  "main": "grip_bridge",
+  "support": "fore_end",
+  "stock": "butt_pad",
+  "poseTemplate": "sniper_cradle",
+  "sizeClass": "precision",
+  "length": 27.5
+}

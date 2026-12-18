@@ -1,0 +1,30 @@
+{
+  "GunType": "MachineGun",
+  "Magazine": 300,
+  "RPM": 1300,
+  "Weight": 6,
+  "Damage": 10,
+  "Spread": 4,
+  "DrawTime": 12,
+  "ZoomTime": 7,
+  "AvailableFireModes": [
+    "Auto"
+  ],
+  "DefaultFireMode": "Auto",
+  "ReloadTypes": [],
+  "AutoReload": false,
+  "AmmoType": "@RifleAmmo",
+  "AvailablePerks": [],
+  "Icon": "junran_hd2:textures/gun_icon/mgx42.png",
+  "SoundInfo": {
+    "Fire1P": "superbwarfare:m_60_fire_1p",
+    "Fire3P": "superbwarfare:m_60_fire_3p",
+    "Fire3PFar": "superbwarfare:m_60_far",
+    "Fire3PVeryFar": "superbwarfare:m_60_veryfar"
+  },
+  "Velocity": 19,
+  "RecoilX": 0,
+  "RecoilY": 0,
+  "Recoil": 0,
+  "RecoilForce": 0
+}

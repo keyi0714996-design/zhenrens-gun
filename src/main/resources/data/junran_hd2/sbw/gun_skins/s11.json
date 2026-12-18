@@ -1,0 +1,28 @@
+{
+  "Skins": [
+    {
+      "Id": "woodland",
+      "Name": "Component#skin.junran_hd2.s11.woodland",
+      "Texture": "junran_hd2:textures/bedrock/gun/s11_woodland.png",
+      "Priority": 1
+    },
+    {
+      "Id": "urban",
+      "Name": "Component#skin.junran_hd2.s11.urban",
+      "Texture": "junran_hd2:textures/bedrock/gun/s11_urban.png",
+      "Priority": 2
+    },
+    {
+      "Id": "dune",
+      "Name": "Component#skin.junran_hd2.s11.dune",
+      "Texture": "junran_hd2:textures/bedrock/gun/s11_dune.png",
+      "Priority": 3
+    },
+    {
+      "Id": "workshop_custom",
+      "Name": "Component#skin.junran_hd2.s11.custom",
+      "Texture": "junran_hd2:textures/bedrock/gun/s11.png",
+      "Priority": 4
+    }
+  ]
+}

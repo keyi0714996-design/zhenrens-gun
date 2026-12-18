@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [{"type":"neoforge:mod_loaded","modid":"superbwarfare"}],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "superbwarfare:battery"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    }
+  ],
+  "result": {
+    "id": "junran_gun_workshop:repair_battery_upgrade",
+    "count": 1
+  }
+}

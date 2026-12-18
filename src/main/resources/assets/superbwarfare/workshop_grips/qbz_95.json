@@ -1,0 +1,8 @@
+{
+  "main": "woba",
+  "support": "bone10",
+  "stock": "tuo",
+  "poseTemplate": "rifle_cradle",
+  "length": 20.5,
+  "sizeClass": "bullpup"
+}

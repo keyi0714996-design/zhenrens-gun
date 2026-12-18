@@ -1,0 +1,7 @@
+{
+  "Slot": "LowerRail",
+  "Level": 0,
+  "Bone": "lower_rail_pos",
+  "Model": "junran_hd2:models/bedrock/attachment/s11_reel.geo.json",
+  "Texture": "junran_hd2:textures/bedrock/attachment/s11_reel.png"
+}

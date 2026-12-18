@@ -1,0 +1,8 @@
+{
+  "turn": 64,
+  "follow": 50,
+  "movement": 68,
+  "idle": 55,
+  "horizontal": 13,
+  "vertical": 8
+}

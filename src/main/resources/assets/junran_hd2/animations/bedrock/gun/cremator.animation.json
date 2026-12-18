@@ -1,0 +1,32 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "idle": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "lefthand": {
+          "rotation": [
+            128.48251,
+            -341.66818,
+            -262.43106
+          ],
+          "scale": [
+            1,
+            1.5,
+            1
+          ]
+        }
+      }
+    },
+    "fire": {
+      "animation_length": 0.05,
+      "bones": {}
+    },
+    "edit": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.05,
+      "bones": {}
+    }
+  }
+}

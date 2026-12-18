@@ -1,0 +1,3 @@
+S-11 workshop model and finishes based on HELLDIVERS 2. Model master motion reference: Helldivers: Escalation of Freedom by zeta2002 / zeta1918, SSTCElena and AmengyLoad. Project for local playtesting.
+S-11 original reload and archived previous firing takes: local HELLDIVERS 2 wep_harpoon_gun bank, fire / reload_grab_bolt / reload_bolt_insert / reload_end events. Selected layers mixed to mono for Minecraft playback.
+S-11 active firing and cable retrieval sound: Gunpowder Revolution v1.3.9, hamster harpoongun_shoot and rope_in, local test pack. Reel geometry and in-flight cable authored for this workshop.

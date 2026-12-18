@@ -1,0 +1,2926 @@
+[
+ {
+  "namespace": "exception_armorer",
+  "importBooks": true,
+  "version": "1.0.21-hotfix / TaCZ 1.1.8r7 NeoForge",
+  "digests": [
+   "3db1a1d9f757dd5886573591852218534f3568855001da896832dc6f28a91fbc"
+  ],
+  "guns": {
+   "exception_armorer:breakthrough_mk1": {
+    "StockMotion": "melee",
+    "StockMotionReload": "melee_when_reloading",
+    "StockSoundTrack": "melee_man",
+    "StockSoundPart": "sbw_tacz:a/exception_armorer/sound_mod"
+   },
+   "exception_armorer:breakthrough_mk2": {
+    "StockMotion": "melee",
+    "StockMotionReload": "melee_when_reloading",
+    "StockSoundTrack": "melee_man",
+    "StockSoundPart": "sbw_tacz:a/exception_armorer/sound_mod"
+   },
+   "exception_armorer:sickle_mk1": {
+    "InspectCharged": {"minimum": 2, "clip": "inspect_charged"}
+   },
+   "exception_armorer:crescent_rose": {
+    "inspectScript": "b38a425295b14bf779efb95b6ea90492a87de62d5d8bc7ce761fb18147c67df6",
+    "InspectStance": {
+     "SEMI": {"inspect": "inspect_sickle", "enter": "shoot_sickle_ready", "exit": "shoot_sickle_exit", "idle": "static_idle_sickle", "draw": "draw_sickle", "switch": "blade_to_sickle"},
+     "BURST": {"inspect": "inspect_blade", "enter": "shoot_blade_ready", "exit": "shoot_blade_exit", "idle": "static_idle_blade", "draw": "draw_blade", "switch": "sickle_to_blade"}
+    }
+   },
+   "exception_armorer:centumbrella_mk1": {
+    "InspectByForm": {
+     "SEMI:1": "inspect_spear",
+     "SEMI:2": "inspect_lancer",
+     "BURST:2": "inspect_tonfa"
+    }
+   }
+  }
+ },
+ {
+  "namespace": "tacz",
+  "version": "1.2.0-hotfix / NeoForge 1.21.1",
+  "curseforgeFile": 9623169,
+  "digests": [
+   "f07dc9cab8c3baa27bbbb740e38c30512cae38972d5d4792a3c0d21bc82ad601",
+   "7d4aef3f2fe547f236a7bd369235e6e8ccf749186700767032eb2d095b27990e"
+  ],
+  "guns": {
+   "tacz:aa12": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:ai_awp": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:ak12": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:ak47": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect_xmag",
+     "inspect_xmag",
+     "inspect_xmag"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty_xmag",
+     "inspect_empty_xmag",
+     "inspect_empty_xmag"
+    ]
+   },
+   "tacz:ak74m": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect_xmag",
+     "inspect_xmag",
+     "inspect_xmag"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty_xmag",
+     "inspect_empty_xmag",
+     "inspect_empty_xmag"
+    ]
+   },
+   "tacz:aug": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:b93r": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect_xmag_1",
+     "inspect_xmag_2",
+     "inspect_xmag_3"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty_xmag_1",
+     "inspect_empty_xmag_2",
+     "inspect_empty_xmag_3"
+    ]
+   },
+   "tacz:cz75": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:db_long": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:db_short": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:deagle": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect_xmag",
+     "inspect_xmag",
+     "inspect_xmag"
+    ]
+   },
+   "tacz:deagle_golden": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect_xmag",
+     "inspect_xmag",
+     "inspect_xmag"
+    ]
+   },
+   "tacz:fn_evolys": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:fn_fal": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:g36k": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect_xmag_1",
+     "inspect_xmag_2",
+     "inspect_xmag_3"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty_xmag_1",
+     "inspect_empty_xmag_2",
+     "inspect_empty_xmag_3"
+    ]
+   },
+   "tacz:glock_17": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:hcar": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect",
+     "inspect",
+     "inspect_xmag_3"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty",
+     "inspect_empty",
+     "inspect_empty_xmag_3"
+    ]
+   },
+   "tacz:hk416d": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect_xmag_12",
+     "inspect_xmag_12",
+     "inspect_xmag_3"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty",
+     "inspect_empty",
+     "inspect_empty_xmag_3"
+    ]
+   },
+   "tacz:hk_g3": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect_xmag",
+     "inspect_xmag",
+     "inspect_xmag"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty_xmag",
+     "inspect_empty_xmag",
+     "inspect_empty_xmag"
+    ]
+   },
+   "tacz:hk_mk23": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectVariants": {
+     "SEMI": {
+      "normal": "inspect_pump",
+      "empty": "inspect_empty_pump"
+     }
+    }
+   },
+   "tacz:hk_mp5a5": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect_xmag",
+     "inspect_xmag",
+     "inspect_xmag"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty_xmag",
+     "inspect_empty_xmag",
+     "inspect_empty_xmag"
+    ]
+   },
+   "tacz:hk_mp7a1": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect",
+     "inspect",
+     "inspect_xmag_3"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty",
+     "inspect_empty",
+     "inspect_empty_xmag_3"
+    ]
+   },
+   "tacz:hm50b": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:kar98": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:lonetrail": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:m1014": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:m107": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect",
+     "inspect_xmag",
+     "inspect_xmag"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty",
+     "inspect_empty_xmag",
+     "inspect_empty_xmag"
+    ]
+   },
+   "tacz:m16a1": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:m16a4": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:m1866": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:m1897": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:m1911": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:m249": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:m320": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:m4a1": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:m700": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:m870": {
+    "inspectScript": "8688976397719e2d9bcd0e635f22dda2076876d0f014ea2ccac1f99402f32fe1",
+    "InspectSingle": {"SEMI": "inspect_01"},
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:m95": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:m9a4": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:mcx_spear_lt": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:minigun": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:mk14": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:mk18": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:mrad": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:p320": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:p90": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:pkm": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:qbz_191": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:qbz_95": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:qr_24": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:rhino357": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:rpg7": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:rpk": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect_xmag",
+     "inspect_xmag",
+     "inspect_xmag"
+    ]
+   },
+   "tacz:scar_h": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect_xmag",
+     "inspect_xmag",
+     "inspect_xmag"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty_xmag_12",
+     "inspect_empty_xmag_12",
+     "inspect_empty_xmag_3"
+    ]
+   },
+   "tacz:scar_l": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect_xmag",
+     "inspect_xmag",
+     "inspect_xmag"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty_xmag_12",
+     "inspect_empty_xmag_12",
+     "inspect_empty_xmag_3"
+    ]
+   },
+   "tacz:scar_mk20": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect",
+     "inspect",
+     "inspect_xmag"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty",
+     "inspect_empty",
+     "inspect_empty_xmag"
+    ]
+   },
+   "tacz:sks_tactical": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect_xmag_1",
+     "inspect_xmag_2",
+     "inspect_xmag_3"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty_xmag_1",
+     "inspect_empty_xmag_2",
+     "inspect_empty_xmag_3"
+    ]
+   },
+   "tacz:spas_12": {
+    "inspectScript": "73bf8049a74dffbc1033c374778c0aa6b22ea82c6fd5927bd33058ea070e9718",
+    "InspectSingle": {"SEMI": "inspect_1", "BURST": "inspect_1_semi"},
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectVariants": {
+     "BURST": {
+      "normal": "inspect_semi",
+      "empty": "inspect_empty_semi"
+     }
+    }
+   },
+   "tacz:spr15hb": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:springfield1873": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:svd": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:taurus500": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:taurus943": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:tec_9": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:timeless50": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:type_81": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:ump45": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:urgi": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:uzi": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "tacz:vector45": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect_xmag_1",
+     "inspect_xmag_23",
+     "inspect_xmag_23"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty_xmag_1",
+     "inspect_empty_xmag_23",
+     "inspect_empty_xmag_23"
+    ]
+   }
+  },
+  "inspectLevelDigests": [
+   "f07dc9cab8c3baa27bbbb740e38c30512cae38972d5d4792a3c0d21bc82ad601"
+  ],
+  "inspectVariantDigests": [
+   "f07dc9cab8c3baa27bbbb740e38c30512cae38972d5d4792a3c0d21bc82ad601"
+  ]
+ },
+ {
+  "namespace": "helldiver2",
+  "version": "1.1.4",
+  "digests": [
+   "c05f044c2da823b9c2497fcd356d66848e988f6104f6e13329635c1fa284b082"
+  ],
+  "guns": {
+   "helldiver2:ar23_liberator": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "helldiver2:ar23c_liberator": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "helldiver2:ar23p_liberator": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "helldiver2:authorized_gun": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "helldiver2:jar5_dominator": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "helldiver2:p19_redeemer": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "helldiver2:p2_peacemaker": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "helldiver2:r36_eruptor": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "helldiver2:r63_diligence": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "helldiver2:r63cs_diligence": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "helldiver2:sg225_breaker": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "helldiver2:sg225ie_breaker": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "helldiver2:smg37_defender": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   }
+  }
+ },
+ {
+  "namespace": "zeta",
+  "version": "2.0",
+  "digests": [
+   "5354f06f0c98b43cbf403210bbc23dcbc220dbf6be8d4162e810aa44e84283c5"
+  ],
+  "inspectGripGroups": {
+   "VG": [
+    "tacz:grip_rk0",
+    "tacz:grip_vertical_ranger",
+    "tacz:grip_vertical_military",
+    "tacz:grip_vertical_talon",
+    "tacz:grip_osovets_black",
+    "zeta:grip_exp"
+   ],
+   "A45DFG": [
+    "tacz:grip_rk1_b25u"
+   ]
+  },
+  "guns": {
+   "zeta:ac7": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:apw1": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:ar2": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect_xmag_1",
+     "inspect_xmag_2",
+     "inspect_xmag_3"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty_xmag_1",
+     "inspect_empty_xmag_2",
+     "inspect_empty_xmag_3"
+    ]
+   },
+   "zeta:ar21": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectVariants": {
+     "BURST": {
+      "normal": "inspect_gl",
+      "empty": "inspect_gl_empty"
+     }
+    }
+   },
+   "zeta:ar32": {
+    "InterruptedReload": true,
+    "InspectOffsets": ["VG", "A45DFG"],
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:ar61": {
+    "InterruptedReload": true,
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:arc12": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:br_14": {
+    "InterruptedReload": true,
+    "InspectOffsets": ["VG"],
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:crossbow": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:gl21": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:gp31": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:gr8": {
+    "InterruptedReload": true,
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:las13": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:las58": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:las98": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:las_16": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:las_5": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:m1000": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:m105": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:m206": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:mp98": {
+    "InterruptedReload": true,
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:p113": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:p4": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:p92": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:plas101": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:plas45": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:plas_1": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:quasar": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:r6": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:railgun": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:rl77": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:s11": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:sg20": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:sg225sp": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:sg451": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:sg8": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:sg8p": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:sg8s": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:smg32": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:ultimatum": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "zeta:vg70": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   }
+  }
+ },
+ {
+  "namespace": "suffuse",
+  "version": "1.0.8-beta-hotfix",
+  "curseforgeFile": 8178418,
+  "digests": [
+   "16d5ac1f5feaa1ee266463c3834e3b2cb598c3a674250b77c9e41e9d42a317c3"
+  ],
+  "guns": {
+   "suffuse:aiyasinrpg": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:aks74u": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect",
+     "inspect_xmag",
+     "inspect_xmag"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty",
+     "inspect_empty_xmag",
+     "inspect_empty_xmag"
+    ]
+   },
+   "suffuse:an94": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:ar57": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:ash12": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:aw50": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:axmc": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:axsr": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:cslr4": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:desert": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty_1",
+    "ReloadNormal": "reload_tactical_1",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:dvl10": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:famas": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:gen12": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:gepardpdw": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:gm6": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:kacpdw": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:ks23m": {
+    "inspectScript": "08b61e3ab2e85af60bf470a92b92dbbd0736f8f0262f87517bcebf30d5a47cec",
+    "InspectSingle": {"SEMI": "inspect_01"},
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:l115a3": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:l119a2": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:lifecard": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:m1895": {
+    "inspectScript": "8549b4f7ee3c684ae63dfe3b5ce6cbdce096ea67fba06a9789ef486220d1812d",
+    "InspectSingle": {"SEMI": "inspect_left1", "pending": "inspect_empty"},
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "HoldOpen": "static_bolt_caught",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:m200": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:m203": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectVariants": {
+     "GRIP": {
+      "normal": "inspect_grip",
+      "empty": "inspect_empty_grip"
+     }
+    }
+   },
+   "suffuse:m32a1": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:m79": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:mas38": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:mg338": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:mk3": {
+    "InspectLevels": [
+     "inspect_mag",
+     "inspect_100",
+     "inspect_100",
+     "inspect_200"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty_mag",
+     "inspect_empty_100",
+     "inspect_empty_100",
+     "inspect_empty_200"
+    ],
+    "Idle": "idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty_mag",
+    "ReloadNormal": "reload_tactical_mag",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "ReloadNormalLevels": [
+     "reload_tactical_mag",
+     "reload_tactical_100",
+     "reload_tactical_100",
+     "reload_tactical_200"
+    ],
+    "ReloadEmptyLevels": [
+     "reload_empty_mag",
+     "reload_empty_100",
+     "reload_empty_100",
+     "reload_empty_200"
+    ]
+   },
+   "suffuse:mk47": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:mpdr": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:n4": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:np762": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:pf98a": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:pkp": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:pp19": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:ptrd41": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectVariants": {
+     "PRONE": {
+      "normal": "inspect_on",
+      "empty": "inspect_empty_on"
+     }
+    }
+   },
+   "suffuse:python": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:qba221": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:qbu191": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:qbu88": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:qbz191": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:qbz192": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:qbz951": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:qbz951b": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:qbz951s": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:qcq171": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:qjb951": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:qjb_201": {
+    "InspectLevels": [
+     "inspect_mag",
+     "inspect_100",
+     "inspect_100",
+     "inspect_200"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty_mag",
+     "inspect_empty_100",
+     "inspect_empty_100",
+     "inspect_empty_200"
+    ],
+    "Idle": "idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty_mag",
+    "ReloadNormal": "reload_tactical_mag",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "ReloadNormalLevels": [
+     "reload_tactical_mag",
+     "reload_tactical_100",
+     "reload_tactical_100",
+     "reload_tactical_200"
+    ],
+    "ReloadEmptyLevels": [
+     "reload_empty_mag",
+     "reload_empty_100",
+     "reload_empty_100",
+     "reload_empty_200"
+    ]
+   },
+   "suffuse:qjz171": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:qlu11": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:qlz87": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:qsz92g": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:rm277": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:saddam_golden_ak": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:spas12": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectVariants": {
+     "BURST": {
+      "normal": "inspect_semi",
+      "empty": "inspect_semi"
+     }
+    }
+   },
+   "suffuse:svd": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:sw_686": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:tec9": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:trapper50cal": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:tt33": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:tti2011": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:type81_lmg": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away",
+    "InspectLevels": [
+     "inspect",
+     "inspect",
+     "inspect_xmag",
+     "inspect_xmag"
+    ],
+    "InspectEmptyLevels": [
+     "inspect_empty",
+     "inspect_empty",
+     "inspect_empty_xmag",
+     "inspect_empty_xmag"
+    ]
+   },
+   "suffuse:ump45": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:usp45": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:usp45_black": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:viper2011": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:webley1913": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "suffuse:xm7": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   }
+  }
+ },
+ {
+  "namespace": "emitech",
+  "version": "1.1.5",
+  "curseforgeFile": 6519193,
+  "digests": [
+   "1f75d0ba2c22ff9c74b7a477d2fc15ab42a1a8f4fe5733a34fa7ce52fe82d444"
+  ],
+  "guns": {
+   "emxarms:emx_draftsman": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_enforcer": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_expel32": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_expel32se": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_kund50": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_kund50ex": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_mac100": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_mac50": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_mac50flux": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_mg57": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_mg90": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_mk88": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_mk951l": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_mk951lmg": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_mk951r": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_nikana": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_pmg90": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_pulse": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_pulsex2": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_rivet": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_scgraves": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_sf7b": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_tknife": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_umx32": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "emxarms:emx_umx57": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   }
+  }
+ },
+ {
+  "namespace": "cyber_armorer",
+  "version": "1.1.5_for114",
+  "curseforgeFile": 7320211,
+  "digests": [
+   "2117e01b1691346761606b3d3bdea74560079e942a3a5dfff3a7b1c01d5affcf"
+  ],
+  "guns": {
+   "cyber_armorer:3516": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:ajax": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:ajax_moron_labe": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:ajax_pit_bull": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:carnage": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:carnage_guts": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:copperhead": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:copperhead_psalm": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:g58_dian": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:g58_dian_yinglong": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:grad": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:grad_05": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:grad_borzaya": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:grad_overwatch": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:grad_sparky": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:m2038": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:m2038_bloody_maria": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:m2038_the_headsman": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "Bolt": "bolt",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:mantis_blade": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:mantis_blade_maxtac": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:overture": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:overture_amnesty": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:overture_archangel": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:overture_crash": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:overture_reliable": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:overture_rosco": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:saratoga": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:saratoga_fenrir": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:saratoga_problem_solver": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:unity": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:unity_cheetah": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:unity_her_majesty": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:yukimura": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:yukimura_genjiroh": {
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   },
+   "cyber_armorer:yukimura_skippy": {
+    "InspectVoice": {
+     "draws": 51,
+     "cycle": ["", "sound_inspect_1", "sound_inspect_2", "", ""]
+    },
+    "Idle": "static_idle",
+    "Draw": "draw",
+    "Fire": "shoot",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_tactical",
+    "HoldOpen": "static_bolt_caught",
+    "Sprint": "run",
+    "PutAway": "put_away"
+   }
+  }
+ },
+ {
+  "namespace": "hamster",
+  "inspectOnly": true,
+  "version": "1.5.5",
+  "digests": [
+   "cd36a9712f912b9445bf4024c47a2938617140d6fc717f8184fd481d5d711732"
+  ],
+  "guns": {
+   "hamster:colt1873": {
+    "InspectVariants": {
+     "AUTO": {
+      "normal": "inspect_1",
+      "empty": "inspect_1"
+     }
+    }
+   },
+   "hamster:remington1875": {
+    "InspectVariants": {
+     "AUTO": {
+      "normal": "inspect_1",
+      "empty": "inspect_1"
+     }
+    }
+   },
+   "hamster:remington1890": {
+    "InspectVariants": {
+     "AUTO": {
+      "normal": "inspect_1",
+      "empty": "inspect_1"
+     }
+    }
+   },
+   "hamster:win1873": {
+    "InspectVariants": {
+     "AUTO": {
+      "normal": "inspect_lever",
+      "empty": "inspect_lever"
+     },
+     "SEMI": {
+      "normal": "inspect",
+      "empty": "inspect"
+     }
+    }
+   },
+   "hamster:coltm1851": {
+    "InspectVariants": {
+     "AUTO": {
+      "normal": "fanning_inspect",
+      "empty": "fanning_inspect"
+     },
+     "SEMI": {
+      "normal": "inspect",
+      "empty": "inspect"
+     }
+    }
+   },
+   "hamster:coltm1851_chain": {
+    "InspectVariants": {
+     "AUTO": {
+      "normal": "fanning_inspect",
+      "empty": "fanning_inspect"
+     },
+     "SEMI": {
+      "normal": "inspect",
+      "empty": "inspect"
+     }
+    }
+   }
+  }
+ }
+]

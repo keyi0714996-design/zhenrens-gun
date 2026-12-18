@@ -1,0 +1,8 @@
+{
+  "Bolt": {
+    "clip": "animation.k_98.bolt",
+    "loop": false,
+    "end": 60,
+    "channels": {"bolt": 1, "bolt_rot": 2}
+  }
+}

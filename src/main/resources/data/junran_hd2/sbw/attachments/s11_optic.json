@@ -1,0 +1,12 @@
+{
+  "Slot": "Scope",
+  "Level": 0,
+  "Bone": "scope_pos",
+  "RequiresRail": false,
+  "Model": "junran_hd2:models/bedrock/attachment/s11_optic.geo.json",
+  "Texture": "junran_hd2:textures/bedrock/attachment/s11_optic.png",
+  "ScopeInfo": {
+    "Type": "Sight",
+    "ZoomLengthScale": 0.5
+  }
+}

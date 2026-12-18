@@ -1,0 +1,21 @@
+/build/
+/dist/
+/run/
+/mods/
+/config/
+/sbw tacz/
+/.sbw-tacz-cache/
+/evidence/
+*.jar
+*.zip
+*.class
+*.log
+*.py[cod]
+__pycache__/
+.venv/
+.idea/
+.vscode/
+.env
+.env.*
+Thumbs.db
+.DS_Store

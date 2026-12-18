@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "junran_gun_workshop:item/cylinder_cover"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "family": "junran_hd2:s11",
+  "gun": "junran_hd2:s11",
+  "color": "d43834",
+  "marking": "d43834",
+  "speed": 15,
+  "gravity": 0.0245,
+  "drag": 0.94,
+  "damage": 60,
+  "passes": 0,
+  "hard_armor": 12,
+  "stops_tag": "junran_hd2:stops_s11",
+  "flight_ticks": 1200,
+  "embed_ticks": 1200,
+  "headshot": 3,
+  "armor_bypass": 1.0,
+  "payload": "impact"
+}

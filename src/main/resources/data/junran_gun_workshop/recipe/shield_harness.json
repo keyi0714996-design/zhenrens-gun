@@ -1,0 +1,1 @@
+{"neoforge:conditions":[{"type":"neoforge:mod_loaded","modid":"junran_hd2"},{"type":"neoforge:mod_loaded","modid":"curios"}],"type":"minecraft:crafting_shaped","category":"equipment","pattern":["L L","ISI"," L "],"key":{"L":{"item":"minecraft:leather"},"I":{"item":"minecraft:iron_nugget"},"S":{"item":"minecraft:string"}},"result":{"id":"junran_hd2:shield_harness","count":1}}

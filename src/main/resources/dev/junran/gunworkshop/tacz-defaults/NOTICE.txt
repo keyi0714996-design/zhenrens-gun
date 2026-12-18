@@ -1,0 +1,4 @@
+Original unmodified pistol_default.animation.json and rifle_default.animation.json by TaCZ (Timeless and Classics Zero).
+Source: https://github.com/MCModderAnchor/TACZ, revision 0c18675, src/main/resources/assets/tacz/animations.
+Assets: CC BY-NC-ND 4.0, https://creativecommons.org/licenses/by-nc-nd/4.0/. No endorsement is implied.
+Used only when requested by the pack.

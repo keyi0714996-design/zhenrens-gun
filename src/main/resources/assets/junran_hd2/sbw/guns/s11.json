@@ -1,0 +1,62 @@
+{
+  "SlotIcon": "junran_hd2:textures/item/s11.png",
+  "Animation": {
+    "Idle": "static_idle",
+    "Fire": "shoot",
+    "CloseStrike": "static_bolt_caught",
+    "ReloadEmpty": "reload_empty",
+    "ReloadNormal": "reload_empty",
+    "Edit": "workshop_edit"
+  },
+  "Model": {
+    "Model": "junran_hd2:models/bedrock/gun/s11.geo.json",
+    "Texture": "junran_hd2:textures/bedrock/gun/s11.png",
+    "Animation": "junran_hd2:animations/bedrock/gun/s11.animation.json"
+  },
+  "HasSmoke": false,
+  "FlareSize": 0,
+  "ItemDisplay": {
+    "firstperson_righthand": {
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "firstperson_lefthand": {
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_lefthand": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    }
+  }
+}
