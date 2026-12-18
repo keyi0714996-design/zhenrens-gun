@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "junran_hd2:item/cremator_pack"
+  }
+}

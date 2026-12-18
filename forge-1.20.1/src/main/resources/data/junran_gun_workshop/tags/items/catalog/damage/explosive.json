@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "junran_hd2:s11_impact_ammo",
+      "required": false
+    },
+    {
+      "id": "junran_hd2:s11_delayed_ammo",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:type_88_cluster_grenades",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:rgo_grenade",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:hand_grenade",
+      "required": false
+    }
+  ]
+}

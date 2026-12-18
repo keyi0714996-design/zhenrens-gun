@@ -1,0 +1,9 @@
+{
+  "main": "homemade_shotgun",
+  "support": "homemade_shotgun",
+  "poseTemplate": "pistol",
+  "length": 7.4,
+  "palmFromSocket": [2.45, 2.52],
+  "nativePalm": true,
+  "viewReach": 0.24
+}

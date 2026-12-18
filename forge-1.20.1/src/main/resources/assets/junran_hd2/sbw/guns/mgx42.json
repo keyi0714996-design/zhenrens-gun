@@ -1,0 +1,64 @@
+{
+  "SlotIcon": "junran_hd2:textures/item/mgx42.png",
+  "Animation": {
+    "Idle": "idle",
+    "Fire": "shoot"
+  },
+  "Model": {
+    "Model": "junran_hd2:models/bedrock/gun/mgx42.geo.json",
+    "Texture": "junran_hd2:textures/bedrock/gun/mgx42.png",
+    "Animation": "junran_hd2:animations/bedrock/gun/mgx42.animation.json"
+  },
+  "EjectShell": false,
+  "FlareSize": 0.62,
+  "HasSmoke": true,
+  "ItemDisplay": {
+    "thirdperson_righthand": {
+      "scale": [
+        1.25,
+        1.25,
+        1.25
+      ]
+    },
+    "thirdperson_lefthand": {
+      "scale": [
+        1.25,
+        1.25,
+        1.25
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    "firstperson_righthand": {
+      "scale": [
+        1.22,
+        1.22,
+        1.22
+      ]
+    },
+    "firstperson_lefthand": {
+      "scale": [
+        1.22,
+        1.22,
+        1.22
+      ]
+    }
+  },
+  "ShootRecoil": {
+    "Offset": [
+      0,
+      0,
+      0
+    ],
+    "Rotation": [
+      0,
+      0,
+      0
+    ]
+  }
+}

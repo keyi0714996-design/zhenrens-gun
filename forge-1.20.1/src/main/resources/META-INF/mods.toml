@@ -1,0 +1,30 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="junran_gun_workshop"
+version="0.4.276-forge.1"
+displayName="zhenren's gun"
+description="真人的枪械工坊：卓越前线的实体弹匣、战术换弹、枪械动作、射击及枪包导入扩展。"
+
+[[dependencies.junran_gun_workshop]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.junran_gun_workshop]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.22,48)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.junran_gun_workshop]]
+modId="superbwarfare"
+mandatory=true
+versionRange="[0.9.0]"
+ordering="AFTER"
+side="BOTH"

@@ -1,0 +1,10 @@
+{
+  "poseTemplate": "pistol",
+  "length": 8.5,
+  "main": "body",
+  "support": "body",
+  "sizeBone": "body",
+  "palmFromSocket": [1.9, 0.6],
+  "nativePalm": true,
+  "viewReach": 0.24
+}

@@ -1,0 +1,38 @@
+{
+  "SlotIcon": "junran_hd2:textures/item/cremator.png",
+  "Model": {
+    "Model": "junran_hd2:models/bedrock/gun/cremator.geo.json",
+    "Texture": "junran_hd2:textures/bedrock/gun/cremator.png",
+    "Animation": "junran_hd2:animations/bedrock/gun/cremator.animation.json"
+  },
+  "EjectShell": false,
+  "FlareSize": 0,
+  "HasSmoke": false,
+  "Animation": {
+    "Idle": "idle",
+    "Fire": "fire",
+    "Edit": "edit"
+  },
+  "MovingTilt": false,
+  "SprintOffset": [
+    6,
+    7,
+    0
+  ],
+  "ShootRecoil": {
+    "Offset": [
+      0,
+      0,
+      0
+    ],
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "ZoomRate": 0,
+    "Speed": 1
+  },
+  "ZoomingTranslateMultiply": 1,
+  "HideCrosshairWhenZoom": false
+}

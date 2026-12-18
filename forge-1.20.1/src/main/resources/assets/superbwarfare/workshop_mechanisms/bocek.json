@@ -1,0 +1,27 @@
+{
+  "ReloadEmpty": {
+    "clip": "animation.bocek.reload", "loop": false, "end": 24,
+    "channels": {
+      "zhou": 2, "bone101": 2, "arrow2": 1, "arrowBody8": 1, "arrowBody7": 1,
+      "yu4": 4, "yu5": 4, "yu6": 4, "arrowBody10": 1, "arrowBody11": 1, "arrowBody12": 1, "head2": 1
+    }
+  },
+  "ReloadNormal": {
+    "clip": "animation.bocek.reload", "loop": false, "end": 24,
+    "channels": {
+      "zhou": 2, "bone101": 2, "arrow2": 1, "arrowBody8": 1, "arrowBody7": 1,
+      "yu4": 4, "yu5": 4, "yu6": 4, "arrowBody10": 1, "arrowBody11": 1, "arrowBody12": 1, "head2": 1
+    }
+  },
+  "Charge": {
+    "clip": "animation.bocek.pull",
+    "loop": false,
+    "end": 24,
+    "channels": {
+      "xian1": 6, "bone122": 2, "xian2": 6, "D_ring": 1, "arrow": 1,
+      "trigger": 1, "sp": 4, "sp2": 4, "huakuai": 1, "fuxian2": 7, "fuxian3": 7,
+      "arm1": 2, "arm2": 2, "arm3": 2, "arm4": 2, "arm5": 2, "arm6": 2, "arm7": 2, "arm8": 2,
+      "spring2": 2, "sping1": 2, "connect": 2, "connect2": 2, "fuxian1": 6, "fuxian4": 6
+    }
+  }
+}

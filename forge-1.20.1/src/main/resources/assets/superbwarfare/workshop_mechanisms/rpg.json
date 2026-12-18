@@ -1,0 +1,5 @@
+{
+  "ReloadNormal": {"clip":"animation.rpg.reload", "end":300, "loop":false, "channels":{"rockets":3,"projectile":4,"hammer":2}},
+  "ReloadEmpty": {"clip":"animation.rpg.reload", "end":300, "loop":false, "channels":{"rockets":3,"projectile":4,"hammer":2}},
+  "HoldOpen": {"clip":"animation.rpg.empty", "end":6, "loop":false, "channels":{"hammer":2}}
+}

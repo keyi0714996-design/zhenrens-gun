@@ -1,0 +1,7 @@
+{
+  "Slot": "Charm",
+  "Level": 0,
+  "Bone": "lun",
+  "Model": "junran_gun_workshop:models/bedrock/attachment/cylinder_cover.geo.json",
+  "Texture": "junran_gun_workshop:textures/bedrock/attachment/cylinder_cover.png"
+}

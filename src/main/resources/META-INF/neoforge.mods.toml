@@ -5,7 +5,7 @@ license="All Rights Reserved"
 [[mods]]
 modId="junran_gun_workshop"
 version="0.4.276"
-displayName="真人的枪械工坊"
+displayName="zhenren's gun"
 description="真人的枪械工坊。提供卓越维修枪改装、武器反馈，以及卓越枪包的实体矛、烟幕与涂装支持。"
 
 [[dependencies.junran_gun_workshop]]

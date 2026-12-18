@@ -1,0 +1,7 @@
+{
+  "main": "mesh",
+  "support": "hand_guard",
+  "stock": "stock",
+  "poseTemplate": "rifle_cradle",
+  "length": 22.5
+}

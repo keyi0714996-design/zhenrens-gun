@@ -1,0 +1,262 @@
+{
+  "mappings": {
+    "dev/junran/gunworkshop/mixin/BlockHoleTraceMixin": {
+      "tick": "m_8119_"
+    },
+    "dev/junran/gunworkshop/mixin/BridgeKillReceiver": {
+      "Lnet/minecraft/world/entity/LivingEntity;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/world/entity/LivingEntity;m_21205_()Lnet/minecraft/world/item/ItemStack;"
+    },
+    "dev/junran/gunworkshop/mixin/CarriedItemViewMixin": {
+      "shouldRender": "m_114397_"
+    },
+    "dev/junran/gunworkshop/mixin/CreativePackSidebarMixin": {
+      "selectTab": "m_98560_",
+      "refreshSearchResults": "m_98630_"
+    },
+    "dev/junran/gunworkshop/mixin/CrematorMouseTurnMixin": {
+      "turnPlayer": "m_91523_",
+      "Lnet/minecraft/client/player/LocalPlayer;turn(DD)V": "Lnet/minecraft/client/player/LocalPlayer;m_19884_(DD)V"
+    },
+    "dev/junran/gunworkshop/mixin/DualEditPacketMixin": {
+      "Lnet/minecraft/server/level/ServerPlayer;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/server/level/ServerPlayer;m_21205_()Lnet/minecraft/world/item/ItemStack;"
+    },
+    "dev/junran/gunworkshop/mixin/DualEditorMixin": {
+      "render": "m_88315_",
+      "Lnet/minecraft/client/player/LocalPlayer;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/client/player/LocalPlayer;m_21205_()Lnet/minecraft/world/item/ItemStack;"
+    },
+    "dev/junran/gunworkshop/mixin/HolsterKeyMixin": {
+      "set(Lcom/mojang/blaze3d/platform/InputConstants$Key;Z)V": "m_90837_(Lcom/mojang/blaze3d/platform/InputConstants$Key;Z)V"
+    },
+    "dev/junran/gunworkshop/mixin/ImpactSourceMixin": {
+      "Lnet/minecraft/server/level/ServerLevel;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z": "Lnet/minecraft/server/level/ServerLevel;m_7967_(Lnet/minecraft/world/entity/Entity;)Z"
+    },
+    "dev/junran/gunworkshop/mixin/ImportedBookMixin": {
+      "tick": "m_8119_",
+      "onHitBlock": "m_8060_",
+      "Lnet/minecraft/world/level/block/state/BlockState;onProjectileHit(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/phys/BlockHitResult;Lnet/minecraft/world/entity/projectile/Projectile;)V": "Lnet/minecraft/world/level/block/state/BlockState;m_60669_(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/phys/BlockHitResult;Lnet/minecraft/world/entity/projectile/Projectile;)V"
+    },
+    "dev/junran/gunworkshop/mixin/PairFlashHandMixin": {
+      "Lnet/minecraft/world/entity/LivingEntity;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/world/entity/LivingEntity;m_21205_()Lnet/minecraft/world/item/ItemStack;"
+    },
+    "dev/junran/gunworkshop/mixin/PhysicalAmmoItemMixin": {
+      "use": "m_7203_"
+    },
+    "dev/junran/gunworkshop/mixin/ReportedView": {
+      "yRotLast": "f_108598_:F",
+      "xRotLast": "f_108599_:F"
+    },
+    "dev/junran/gunworkshop/mixin/ShieldArrowSweepMixin": {
+      "findHitEntity": "m_6351_"
+    },
+    "dev/junran/gunworkshop/mixin/ShieldBulletSweepMixin": {
+      "tick": "m_8119_"
+    },
+    "dev/junran/gunworkshop/mixin/ShieldClientWeaponMixin": {
+      "Lnet/minecraft/client/KeyMapping;isDown()Z": "Lnet/minecraft/client/KeyMapping;m_90857_()Z",
+      "Lnet/minecraft/client/player/LocalPlayer;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/client/player/LocalPlayer;m_21205_()Lnet/minecraft/world/item/ItemStack;",
+      "Lnet/minecraft/world/entity/LivingEntity;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/world/entity/LivingEntity;m_21205_()Lnet/minecraft/world/item/ItemStack;"
+    },
+    "dev/junran/gunworkshop/mixin/ShieldGunTickMixin": {
+      "inventoryTick": "m_6883_",
+      "Lnet/minecraft/world/entity/LivingEntity;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/world/entity/LivingEntity;m_21205_()Lnet/minecraft/world/item/ItemStack;"
+    },
+    "dev/junran/gunworkshop/mixin/ShieldOffhandAnimationMixin": {
+      "Lnet/minecraft/client/player/LocalPlayer;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/client/player/LocalPlayer;m_21205_()Lnet/minecraft/world/item/ItemStack;",
+      "Lnet/minecraft/client/player/LocalPlayer;getOffhandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/client/player/LocalPlayer;m_21206_()Lnet/minecraft/world/item/ItemStack;"
+    },
+    "dev/junran/gunworkshop/mixin/ShieldUseInputMixin": {
+      "startAttack": "m_202354_",
+      "continueAttack": "m_91386_",
+      "handleKeybinds": "m_91279_",
+      "Lnet/minecraft/client/KeyMapping;isDown()Z": "Lnet/minecraft/client/KeyMapping;m_90857_()Z",
+      "startUseItem": "m_91277_"
+    },
+    "dev/junran/gunworkshop/mixin/ShieldWeaponHandMixin": {
+      "Lnet/minecraft/world/entity/player/Player;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/world/entity/player/Player;m_21205_()Lnet/minecraft/world/item/ItemStack;",
+      "Lnet/minecraft/world/entity/LivingEntity;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/world/entity/LivingEntity;m_21205_()Lnet/minecraft/world/item/ItemStack;"
+    },
+    "dev/junran/gunworkshop/mixin/StudioLeanCameraMixin": {
+      "setup": "m_90575_",
+      "Lnet/minecraft/world/entity/Entity;getViewYRot(F)F": "Lnet/minecraft/world/entity/Entity;m_5675_(F)F",
+      "Lnet/minecraft/world/entity/Entity;getViewXRot(F)F": "Lnet/minecraft/world/entity/Entity;m_5686_(F)F"
+    },
+    "dev/junran/gunworkshop/mixin/StudioLeanKeysMixin": {
+      "keyPress": "m_90893_"
+    },
+    "dev/junran/gunworkshop/mixin/StudioPreviewArmMixin": {
+      "renderHand": "m_117775_",
+      "Lnet/minecraft/client/model/geom/ModelPart;render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;II)V": "Lnet/minecraft/client/model/geom/ModelPart;m_104301_(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;II)V"
+    },
+    "dev/junran/gunworkshop/mixin/WorkshopDivePoseMixin": {
+      "updateSwimAmount": "m_21333_"
+    },
+    "dev/junran/gunworkshop/mixin/WorkshopDropInputMixin": {
+      "handleKeybinds": "m_91279_",
+      "Lnet/minecraft/client/player/LocalPlayer;drop(Z)Z": "Lnet/minecraft/client/player/LocalPlayer;m_108700_(Z)Z"
+    },
+    "dev/junran/gunworkshop/mixin/WorkshopHandTurnMixin": {
+      "renderHandsWithItems": "m_109314_",
+      "Lnet/minecraft/client/player/LocalPlayer;getViewXRot(F)F": "Lnet/minecraft/client/player/LocalPlayer;m_5686_(F)F",
+      "Lnet/minecraft/client/player/LocalPlayer;getViewYRot(F)F": "Lnet/minecraft/client/player/LocalPlayer;m_5675_(F)F",
+      "Lcom/mojang/math/Axis;rotationDegrees(F)Lorg/joml/Quaternionf;": "Lcom/mojang/math/Axis;m_252977_(F)Lorg/joml/Quaternionf;"
+    },
+    "dev/junran/gunworkshop/mixin/WorkshopItemLayerMixin": {
+      "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V": "m_6494_(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V",
+      "Lnet/minecraft/client/renderer/entity/layers/ItemInHandLayer;renderArmWithItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V": "Lnet/minecraft/client/renderer/entity/layers/ItemInHandLayer;m_117184_(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+      "renderArmWithItem": "m_117184_"
+    },
+    "dev/junran/gunworkshop/mixin/WorkshopNativeRoundsMixin": {
+      "Lnet/minecraft/client/player/LocalPlayer;isSprinting()Z": "Lnet/minecraft/client/player/LocalPlayer;m_20142_()Z"
+    },
+    "dev/junran/gunworkshop/mixin/WorkshopPlayerModelMixin": {
+      "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V": "m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V",
+      "translateToHand": "m_6002_"
+    },
+    "dev/junran/gunworkshop/mixin/WorkshopPlayerRendererMixin": {
+      "setupRotations(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V": "m_7523_(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V"
+    },
+    "dev/junran/gunworkshop/mixin/WorkshopProjectileLaunchMixin": {
+      "Lnet/minecraft/world/entity/EntityType;create(Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/entity/Entity;": "Lnet/minecraft/world/entity/EntityType;m_20615_(Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/entity/Entity;"
+    },
+    "dev/junran/gunworkshop/mixin/WorkshopRoundClickMixin": {
+      "Lnet/minecraft/client/player/LocalPlayer;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/client/player/LocalPlayer;m_21205_()Lnet/minecraft/world/item/ItemStack;",
+      "Lnet/minecraft/world/entity/player/Player;setSprinting(Z)V": "Lnet/minecraft/world/entity/player/Player;m_6858_(Z)V"
+    },
+    "dev/junran/gunworkshop/mixin/WorkshopSingleSprintMixin": {
+      "Lnet/minecraft/world/entity/player/Player;isSprinting()Z": "Lnet/minecraft/world/entity/player/Player;m_20142_()Z",
+      "Lnet/minecraft/client/player/LocalPlayer;setSprinting(Z)V": "Lnet/minecraft/client/player/LocalPlayer;m_6858_(Z)V",
+      "Lnet/minecraft/client/player/LocalPlayer;isSprinting()Z": "Lnet/minecraft/client/player/LocalPlayer;m_20142_()Z"
+    }
+  },
+  "data": {
+    "searge": {
+      "dev/junran/gunworkshop/mixin/BlockHoleTraceMixin": {
+        "tick": "m_8119_"
+      },
+      "dev/junran/gunworkshop/mixin/BridgeKillReceiver": {
+        "Lnet/minecraft/world/entity/LivingEntity;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/world/entity/LivingEntity;m_21205_()Lnet/minecraft/world/item/ItemStack;"
+      },
+      "dev/junran/gunworkshop/mixin/CarriedItemViewMixin": {
+        "shouldRender": "m_114397_"
+      },
+      "dev/junran/gunworkshop/mixin/CreativePackSidebarMixin": {
+        "selectTab": "m_98560_",
+        "refreshSearchResults": "m_98630_"
+      },
+      "dev/junran/gunworkshop/mixin/CrematorMouseTurnMixin": {
+        "turnPlayer": "m_91523_",
+        "Lnet/minecraft/client/player/LocalPlayer;turn(DD)V": "Lnet/minecraft/client/player/LocalPlayer;m_19884_(DD)V"
+      },
+      "dev/junran/gunworkshop/mixin/DualEditPacketMixin": {
+        "Lnet/minecraft/server/level/ServerPlayer;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/server/level/ServerPlayer;m_21205_()Lnet/minecraft/world/item/ItemStack;"
+      },
+      "dev/junran/gunworkshop/mixin/DualEditorMixin": {
+        "render": "m_88315_",
+        "Lnet/minecraft/client/player/LocalPlayer;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/client/player/LocalPlayer;m_21205_()Lnet/minecraft/world/item/ItemStack;"
+      },
+      "dev/junran/gunworkshop/mixin/HolsterKeyMixin": {
+        "set(Lcom/mojang/blaze3d/platform/InputConstants$Key;Z)V": "m_90837_(Lcom/mojang/blaze3d/platform/InputConstants$Key;Z)V"
+      },
+      "dev/junran/gunworkshop/mixin/ImpactSourceMixin": {
+        "Lnet/minecraft/server/level/ServerLevel;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z": "Lnet/minecraft/server/level/ServerLevel;m_7967_(Lnet/minecraft/world/entity/Entity;)Z"
+      },
+      "dev/junran/gunworkshop/mixin/ImportedBookMixin": {
+        "tick": "m_8119_",
+        "onHitBlock": "m_8060_",
+        "Lnet/minecraft/world/level/block/state/BlockState;onProjectileHit(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/phys/BlockHitResult;Lnet/minecraft/world/entity/projectile/Projectile;)V": "Lnet/minecraft/world/level/block/state/BlockState;m_60669_(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/phys/BlockHitResult;Lnet/minecraft/world/entity/projectile/Projectile;)V"
+      },
+      "dev/junran/gunworkshop/mixin/PairFlashHandMixin": {
+        "Lnet/minecraft/world/entity/LivingEntity;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/world/entity/LivingEntity;m_21205_()Lnet/minecraft/world/item/ItemStack;"
+      },
+      "dev/junran/gunworkshop/mixin/PhysicalAmmoItemMixin": {
+        "use": "m_7203_"
+      },
+      "dev/junran/gunworkshop/mixin/ReportedView": {
+        "yRotLast": "f_108598_:F",
+        "xRotLast": "f_108599_:F"
+      },
+      "dev/junran/gunworkshop/mixin/ShieldArrowSweepMixin": {
+        "findHitEntity": "m_6351_"
+      },
+      "dev/junran/gunworkshop/mixin/ShieldBulletSweepMixin": {
+        "tick": "m_8119_"
+      },
+      "dev/junran/gunworkshop/mixin/ShieldClientWeaponMixin": {
+        "Lnet/minecraft/client/KeyMapping;isDown()Z": "Lnet/minecraft/client/KeyMapping;m_90857_()Z",
+        "Lnet/minecraft/client/player/LocalPlayer;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/client/player/LocalPlayer;m_21205_()Lnet/minecraft/world/item/ItemStack;",
+        "Lnet/minecraft/world/entity/LivingEntity;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/world/entity/LivingEntity;m_21205_()Lnet/minecraft/world/item/ItemStack;"
+      },
+      "dev/junran/gunworkshop/mixin/ShieldGunTickMixin": {
+        "inventoryTick": "m_6883_",
+        "Lnet/minecraft/world/entity/LivingEntity;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/world/entity/LivingEntity;m_21205_()Lnet/minecraft/world/item/ItemStack;"
+      },
+      "dev/junran/gunworkshop/mixin/ShieldOffhandAnimationMixin": {
+        "Lnet/minecraft/client/player/LocalPlayer;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/client/player/LocalPlayer;m_21205_()Lnet/minecraft/world/item/ItemStack;",
+        "Lnet/minecraft/client/player/LocalPlayer;getOffhandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/client/player/LocalPlayer;m_21206_()Lnet/minecraft/world/item/ItemStack;"
+      },
+      "dev/junran/gunworkshop/mixin/ShieldUseInputMixin": {
+        "startAttack": "m_202354_",
+        "continueAttack": "m_91386_",
+        "handleKeybinds": "m_91279_",
+        "Lnet/minecraft/client/KeyMapping;isDown()Z": "Lnet/minecraft/client/KeyMapping;m_90857_()Z",
+        "startUseItem": "m_91277_"
+      },
+      "dev/junran/gunworkshop/mixin/ShieldWeaponHandMixin": {
+        "Lnet/minecraft/world/entity/player/Player;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/world/entity/player/Player;m_21205_()Lnet/minecraft/world/item/ItemStack;",
+        "Lnet/minecraft/world/entity/LivingEntity;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/world/entity/LivingEntity;m_21205_()Lnet/minecraft/world/item/ItemStack;"
+      },
+      "dev/junran/gunworkshop/mixin/StudioLeanCameraMixin": {
+        "setup": "m_90575_",
+        "Lnet/minecraft/world/entity/Entity;getViewYRot(F)F": "Lnet/minecraft/world/entity/Entity;m_5675_(F)F",
+        "Lnet/minecraft/world/entity/Entity;getViewXRot(F)F": "Lnet/minecraft/world/entity/Entity;m_5686_(F)F"
+      },
+      "dev/junran/gunworkshop/mixin/StudioLeanKeysMixin": {
+        "keyPress": "m_90893_"
+      },
+      "dev/junran/gunworkshop/mixin/StudioPreviewArmMixin": {
+        "renderHand": "m_117775_",
+        "Lnet/minecraft/client/model/geom/ModelPart;render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;II)V": "Lnet/minecraft/client/model/geom/ModelPart;m_104301_(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;II)V"
+      },
+      "dev/junran/gunworkshop/mixin/WorkshopDivePoseMixin": {
+        "updateSwimAmount": "m_21333_"
+      },
+      "dev/junran/gunworkshop/mixin/WorkshopDropInputMixin": {
+        "handleKeybinds": "m_91279_",
+        "Lnet/minecraft/client/player/LocalPlayer;drop(Z)Z": "Lnet/minecraft/client/player/LocalPlayer;m_108700_(Z)Z"
+      },
+      "dev/junran/gunworkshop/mixin/WorkshopHandTurnMixin": {
+        "renderHandsWithItems": "m_109314_",
+        "Lnet/minecraft/client/player/LocalPlayer;getViewXRot(F)F": "Lnet/minecraft/client/player/LocalPlayer;m_5686_(F)F",
+        "Lnet/minecraft/client/player/LocalPlayer;getViewYRot(F)F": "Lnet/minecraft/client/player/LocalPlayer;m_5675_(F)F",
+        "Lcom/mojang/math/Axis;rotationDegrees(F)Lorg/joml/Quaternionf;": "Lcom/mojang/math/Axis;m_252977_(F)Lorg/joml/Quaternionf;"
+      },
+      "dev/junran/gunworkshop/mixin/WorkshopItemLayerMixin": {
+        "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V": "m_6494_(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V",
+        "Lnet/minecraft/client/renderer/entity/layers/ItemInHandLayer;renderArmWithItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V": "Lnet/minecraft/client/renderer/entity/layers/ItemInHandLayer;m_117184_(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+        "renderArmWithItem": "m_117184_"
+      },
+      "dev/junran/gunworkshop/mixin/WorkshopNativeRoundsMixin": {
+        "Lnet/minecraft/client/player/LocalPlayer;isSprinting()Z": "Lnet/minecraft/client/player/LocalPlayer;m_20142_()Z"
+      },
+      "dev/junran/gunworkshop/mixin/WorkshopPlayerModelMixin": {
+        "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V": "m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V",
+        "translateToHand": "m_6002_"
+      },
+      "dev/junran/gunworkshop/mixin/WorkshopPlayerRendererMixin": {
+        "setupRotations(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V": "m_7523_(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V"
+      },
+      "dev/junran/gunworkshop/mixin/WorkshopProjectileLaunchMixin": {
+        "Lnet/minecraft/world/entity/EntityType;create(Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/entity/Entity;": "Lnet/minecraft/world/entity/EntityType;m_20615_(Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/entity/Entity;"
+      },
+      "dev/junran/gunworkshop/mixin/WorkshopRoundClickMixin": {
+        "Lnet/minecraft/client/player/LocalPlayer;getMainHandItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/client/player/LocalPlayer;m_21205_()Lnet/minecraft/world/item/ItemStack;",
+        "Lnet/minecraft/world/entity/player/Player;setSprinting(Z)V": "Lnet/minecraft/world/entity/player/Player;m_6858_(Z)V"
+      },
+      "dev/junran/gunworkshop/mixin/WorkshopSingleSprintMixin": {
+        "Lnet/minecraft/world/entity/player/Player;isSprinting()Z": "Lnet/minecraft/world/entity/player/Player;m_20142_()Z",
+        "Lnet/minecraft/client/player/LocalPlayer;setSprinting(Z)V": "Lnet/minecraft/client/player/LocalPlayer;m_6858_(Z)V",
+        "Lnet/minecraft/client/player/LocalPlayer;isSprinting()Z": "Lnet/minecraft/client/player/LocalPlayer;m_20142_()Z"
+      }
+    }
+  }
+}

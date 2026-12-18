@@ -1,0 +1,8 @@
+{
+  "Bolt": {
+    "clip": "animation.mosin_nagant.bolt",
+    "loop": false,
+    "end": 60,
+    "channels": {"bolt": 1, "bolt_rot": 2}
+  }
+}

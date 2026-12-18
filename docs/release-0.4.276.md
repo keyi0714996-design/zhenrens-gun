@@ -1,10 +1,14 @@
-# 真人的枪械工坊 0.4.276
+# zhenren's gun · 真人的枪械工坊 0.4.276
 
 **Minecraft 1.21.1 · NeoForge 21.1.248 · Java 21 · 卓越前线 `0.8.10-snapshot-mc1.21.1-11dcef11`**
 
-[安装和推荐联动版本](https://github.com/keyi0714996-design/JunranGunWorkshop/tree/v0.4.276#readme) · [按键和玩法](https://github.com/keyi0714996-design/JunranGunWorkshop/blob/v0.4.276/docs/controls.md) · [TaCZ 枪包指南](https://github.com/keyi0714996-design/JunranGunWorkshop/blob/v0.4.276/docs/packs.md)
+[安装和推荐联动版本](https://github.com/keyi0714996-design/zhenrens-gun/tree/main#readme) · [按键和玩法](https://github.com/keyi0714996-design/zhenrens-gun/blob/main/docs/controls.md) · [TaCZ 枪包指南](https://github.com/keyi0714996-design/zhenrens-gun/blob/main/docs/packs.md)
 
-下载 **`junran-gun-workshop-0.4.276.jar`** 放入当前实例的 `mods`。使用 Kotlin for Forge `5.12.0`，推荐客户端加 YACL `3.8.2+1.21.1-neoforge` 和 Bendy Lib `5.1`，跑酷体力联动使用 ParCool `4.0.2.0`。旧独立弹体 `junran_projectiles` 必须移出。进入世界按 **Alt + Y** 设置。
+**仅适用于 1.21.1 NeoForge。** 在下方 Assets 下载 `zhenrens-gun-1.21.1-0.4.276-neoforge.jar` 放入当前实例的 `mods/`。已安装同版的玩家无需重新下载。文件只改了名字，JAR 内容和 SHA-256 未变。
+
+- 必需：上方指定的卓越快照和 Kotlin for Forge `5.12.0`。Kotlin for Forge 是依赖名称，这个版本用的是 NeoForge。
+- 可选客户端：YACL `3.8.2+1.21.1-neoforge` 提供完整设置，Bendy Lib `5.1` 提供肢体弯曲。要共享跑酷体力则使用 ParCool `4.0.2.0`。
+- 工坊已包含弹体，升级时先移出旧独立弹体 `junran_projectiles` 和旧工坊，避免重复加载。进入世界按 **Alt + Y** 设置。
 
 本版重点调整持盾换弹：弹匣在握把下方先对准，再沿弹匣井方向推入。佩戴盾包背带后，趴下或使用不兼容的双手武器会自动背盾。低持和架盾都可按 **V** 盾击。
 

@@ -7,7 +7,7 @@
 ```text
 当前游戏目录/
 ├─ mods/
-│  ├─ junran-gun-workshop-0.4.276.jar
+│  ├─ zhenrens-gun-1.21.1-0.4.276-neoforge.jar
 │  ├─ superbwarfare-0.8.10-snapshot-mc1.21.1-11dcef11.jar
 │  └─ kotlinforforge-5.12.0-all.jar
 └─ sbw tacz/

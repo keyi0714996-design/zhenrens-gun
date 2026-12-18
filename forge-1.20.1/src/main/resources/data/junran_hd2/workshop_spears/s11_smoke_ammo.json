@@ -1,0 +1,22 @@
+{
+  "family": "junran_hd2:s11",
+  "gun": "junran_hd2:s11",
+  "color": "eef0ee",
+  "marking": "eef0ed",
+  "speed": 15,
+  "gravity": 0.0245,
+  "drag": 0.94,
+  "damage": 60,
+  "passes": 3,
+  "hard_armor": 12,
+  "stops_tag": "junran_hd2:stops_s11",
+  "flight_ticks": 1200,
+  "release_on_expiry": true,
+  "embed_ticks": 1200,
+  "smoke_radius": 4,
+  "smoke_ticks": 140,
+  "headshot": 3,
+  "armor_bypass": 1.0,
+  "airburst_ticks": 34,
+  "gas_damage_per_second": 0
+}

@@ -1,14 +1,21 @@
-# 真人的枪械工坊
+# zhenren's gun · 真人的枪械工坊
 
-**Minecraft 1.21.1 · NeoForge · 卓越前线（Superb Warfare）附属模组 · 0.4.276**
+**卓越前线（Superb Warfare）附属模组。先按 Minecraft 版本和加载器选下载。**
 
-[下载本版 JAR 与校验文件](https://github.com/keyi0714996-design/JunranGunWorkshop/releases/tag/v0.4.276) · [操作指南](docs/controls.md) · [枪包安装与支持版本](docs/packs.md) · [编译说明](docs/build.md)
+| 游戏版本 | 工坊与下载 | 对应的卓越 | 环境与联动 |
+| --- | --- | --- | --- |
+| 1.20.1 Forge | [0.4.276-forge.1 预发布](https://github.com/keyi0714996-design/zhenrens-gun/releases/tag/v0.4.276-forge.1) | `0.9.0-mc1.20.1-b66d4f6`，不支持 `0.8.9.2` | Java 17 · Forge 47.4.22 · [前置、联动与测试范围](forge-1.20.1/README.md) |
+| 1.21.1 NeoForge | [0.4.276](https://github.com/keyi0714996-design/zhenrens-gun/releases/tag/v0.4.276) | `0.8.10-snapshot-mc1.21.1-11dcef11` | Java 21 · NeoForge 21.1.248 · 见下方安装表 |
+
+[操作指南](docs/controls.md) · [枪包安装与支持版本](docs/packs.md) · [NeoForge 编译](docs/build.md) · [Forge 编译](forge-1.20.1/README.md#从源码构建)
+
+两份 JAR 不能混用。旧版文件名中的 `junran` 已更改；物品、资源、存档引用的内部 ID 保持不变。更换加载器时请用独立实例。
 
 工坊给卓越的枪械加入实体弹匣、战术换弹、指向性射击和不同武器的持枪动作。你可以带盾换弹、卧倒后侧翻射击、用滚轮调节复合弓拉力，也可以把已有的 TaCZ 枪包交给卓越加载。
 
-**第一次玩，建议先装工坊、卓越及其必需前置，再加 YACL 和 Bendy Lib。** 想让负重、开火和屏息共用体力，再加 ParCool。只玩卓越原生枪械可以跳过枪包导入。
+只玩卓越原生枪械可以跳过枪包导入。**1.20.1 玩家请直接看 [Forge 安装说明](forge-1.20.1/README.md)**，以下依赖和联动表仅适用于 1.21.1。
 
-## 安装
+## 1.21.1 NeoForge 安装
 
 1. 在启动器中新建或选择 **Minecraft 1.21.1 / NeoForge 21.1.248 / Java 21** 实例。开启版本隔离时，请打开这个版本自己的游戏目录。
 2. 把下表中的三个 JAR 放进该目录的 `mods/`，每个模组只留一个版本。联机时，服务器和客户端使用相同的工坊、卓越和玩法模组版本。
@@ -16,13 +23,13 @@
 
 | 必装 | 本版测试使用 | 安装说明 |
 | --- | --- | --- |
-| 真人的枪械工坊 | `junran-gun-workshop-0.4.276.jar` | 下载版本页 **Assets** 中的 `.jar`，不要把 GitHub 的 Source code 压缩包放进 `mods`。 |
+| 真人的枪械工坊 | `zhenrens-gun-1.21.1-0.4.276-neoforge.jar` | 下载版本页 **Assets** 中的 `.jar`，不要把 GitHub 的 Source code 压缩包放进 `mods`。 |
 | [卓越前线 / Superb Warfare](https://www.curseforge.com/minecraft/mc-mods/superb-warfare) | `0.8.10-snapshot-mc1.21.1-11dcef11` | **需要 0.8.10 快照**。链接是项目页，请核对文件名。`0.8.9.x` 不满足工坊声明的 `[0.8.10-snapshot,0.9)`，其他快照也可能改变动画或接口。 |
 | [Kotlin for Forge](https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge/files/8335665) | `5.12.0` | 卓越使用的 Kotlin 加载器，文件名 `kotlinforforge-5.12.0-all.jar`。 |
 
 > 升级旧实例时，移走旧工坊和独立弹体模组 `junran_projectiles`，弹体已经并入工坊。实验装备也已内置，无需旧实验包 `junran_hd2`。更新前备份存档和配置。
 
-## 联动怎么选
+## 1.21.1 NeoForge 联动怎么选
 
 下表是 **0.4.276 测试实例中的版本**。标有“客户端”的只需在玩家端安装。范围表示代码或加载器的检查条件，不代表其中每个版本都经过实机验证。
 

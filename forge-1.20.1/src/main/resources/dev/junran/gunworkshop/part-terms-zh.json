@@ -1,0 +1,23 @@
+{
+  "part": {
+    "huatao": ["滑套"], "qiangshen": ["枪身"], "banji": ["扳机"], "qiangguan": ["枪管"],
+    "cylinder": ["弹巢", "转轮"],
+    "trigger": ["扳机"], "hammer": ["击锤"], "bolt": ["枪机"],
+    "charging_handle": ["拉机柄"], "slide": ["滑套"], "barrel": ["枪管"],
+    "stock": ["枪托"], "grip": ["握把"], "handguard": ["护木"],
+    "magazine": ["弹匣", "弹夹"], "additional_magazine": ["附加弹匣", "弹夹"],
+    "muzzle": ["枪口"], "muzzle_pos": ["枪口挂点", "焰光", "位置"],
+    "muzzle_flash": ["枪口焰光", "火光"], "muzzle_flash2": ["第二枪口焰光", "火光"],
+    "shell": ["弹壳"], "arrow": ["箭矢"], "bowstring": ["弓弦"], "bow_string": ["弓弦"],
+    "arm_up_string": ["上弓臂弦段", "弓弦"], "arm_down_string": ["下弓臂弦段", "弓弦"],
+    "lefthand_pos": ["左手握点", "辅手", "手部"], "righthand_pos": ["右手握点", "主手", "手部"],
+    "idle_view": ["腰持视点", "镜头"], "iron_view": ["机瞄视点", "镜头"],
+    "root": ["根节点"], "front": ["前部"], "housing": ["外壳"]
+  },
+  "clip": {
+    "idle": ["待机"], "draw": ["拔出"], "fire": ["射击"], "bolt": ["拉栓"], "shoot": ["射击"], "cocked_shoot": ["待击射击"],
+    "reload_empty": ["空仓换弹", "装填"], "reload_tactical": ["战术换弹", "装填"],
+    "reload_normal": ["普通换弹", "装填"], "static_bolt_caught": ["空仓挂机定姿"],
+    "inspect": ["检视", "检阅"], "sprint": ["奔跑"], "pull": ["拉动", "拉弦"]
+  }
+}

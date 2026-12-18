@@ -1,0 +1,64 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "idle": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "righthand": {
+          "rotation": [
+            100.15108,
+            9.84655,
+            -178.24622
+          ],
+          "position": [
+            -7.05,
+            -18.45,
+            1.4
+          ],
+          "scale": [
+            1,
+            1.2,
+            1
+          ]
+        },
+        "lefthand": {
+          "rotation": [
+            90.73411,
+            -420.62954,
+            -117.02834
+          ],
+          "position": [
+            7.15,
+            -18.1,
+            -8.75
+          ],
+          "scale": [
+            1,
+            1.2,
+            1
+          ]
+        },
+        "idle_view": {
+          "rotation": [
+            0,
+            7,
+            0
+          ]
+        }
+      }
+    },
+    "shoot": {
+      "animation_length": 0.09,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

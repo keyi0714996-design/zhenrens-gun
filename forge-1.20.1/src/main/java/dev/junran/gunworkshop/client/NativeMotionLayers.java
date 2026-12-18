@@ -1,0 +1,32 @@
+package dev.junran.gunworkshop.client;
+
+import com.atsuishio.superbwarfare.resource.gun.GunResource;
+import com.atsuishio.superbwarfare.resource.model.GunModelReloadListener;
+import com.github.mcmodderanchor.simplebedrockmodel.v1.common.animation.BedrockAnimation;
+import com.github.mcmodderanchor.simplebedrockmodel.v1.common.resource.pojo.BedrockAnimationPOJO;
+import com.google.gson.*;
+import dev.junran.gunworkshop.bridge.MotionDesk;
+import dev.junran.gunworkshop.studio.*;
+import static dev.junran.gunworkshop.studio.NativeMotionPatch.*;
+import java.io.*;import java.nio.charset.StandardCharsets;import java.util.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.*;
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.ItemStack;
+
+/** Index published differences by item, never by animation path alone (two items may share a path). */
+public final class NativeMotionLayers extends SimplePreparableReloadListener<Map<ResourceLocation,List<Patch>>> {
+  static Map<ResourceLocation,List<Patch>> layers=Map.of();
+  public record Source(MotionDesk.Scene scene,String digest,String idle,Set<String> overlays,Set<String> bones){}
+  record PathKey(ResourceLocation item,ResourceLocation model,ResourceLocation animation){}
+  static Map<PathKey,Map<String,BedrockAnimation>> baked=new HashMap<>();
+  public static byte[] bytes(ResourceManager rm,ResourceLocation path)throws IOException{try(var in=rm.open(path)){var data=in.readNBytes(16*1024*1024+1);if(data.length>16*1024*1024)throw new IOException("原模型或动作超过 16 MiB");return data;}}
+  public static Source source(ItemStack stack)throws IOException{var res=GunResource.compute(stack);var r=res.getModel();if(r.model==null||r.texture==null||r.animation==null)throw new IOException("这件物品没有可读取的原模型、贴图或动作文件");var rm=Minecraft.getInstance().getResourceManager();var g=bytes(rm,r.model);var m=bytes(rm,r.animation);var geo=JsonParser.parseString(new String(g,StandardCharsets.UTF_8)).getAsJsonObject();var anim=JsonParser.parseString(new String(m,StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("animations");if(anim==null||(anim.size()==0))throw new IOException("原资源没有 Bedrock 动作片段");var signature=String.join("\n",r.model.toString(),StudioAreas.hash(g),r.animation.toString(),StudioAreas.hash(m));var overlays=new HashSet<String>();var a=res.animation;if(a!=null)for(String k:new String[]{a.fire,a.fireHandGuard,a.fireStock,a.holdOpen,a.fireLoop})if(k!=null)overlays.add(k);
+    var bones=new HashSet<String>();for(var b:SourceStructure.describe(geo))if(b.getAsJsonObject().get("i").getAsInt()==0)bones.add(b.getAsJsonObject().get("n").getAsString());return new Source(new MotionDesk.Scene(geo,anim,r.texture.toString(),Map.of()),StudioAreas.hash(signature.getBytes(StandardCharsets.UTF_8)),a==null?null:a.idle,Set.copyOf(overlays),Set.copyOf(bones));}
+  protected Map<ResourceLocation,List<Patch>> prepare(ResourceManager rm,ProfilerFiller profiler){var result=new HashMap<ResourceLocation,List<Patch>>();rm.listResourceStacks(DIR,k->k.getPath().endsWith(".json")).forEach((k,stack)->{String p=k.getPath().substring(DIR.length()+1,k.getPath().length()-5);var id=ResourceLocation.tryBuild(k.getNamespace(),p);if(id==null)return;var layers=new LinkedHashMap<UUID,Patch>();for(var entry:stack)try(var in=entry.open()){var data=in.readNBytes(2097153);if(data.length>2097152)throw new IOException("扩展太大");var patch=NativePosePatch.JSON.fromJson(new String(data,StandardCharsets.UTF_8),Patch.class);NativeMotionPatch.validate(patch,id);layers.remove(patch.series());layers.put(patch.series(),patch);}catch(Exception e){com.mojang.logging.LogUtils.getLogger().warn("忽略动作扩展 {} / {}",k,entry.sourcePackId(),e);}if(!layers.isEmpty())result.put(id,List.copyOf(layers.values()));});return Map.copyOf(result);}
+  protected void apply(Map<ResourceLocation,List<Patch>> next,ResourceManager rm,ProfilerFiller p){var prev=layers;layers=next;baked=new HashMap<>();var actor=Minecraft.getInstance().player;if(actor!=null&&java.util.stream.Stream.of(actor.getMainHandItem(),actor.getOffhandItem()).map(s->BuiltInRegistries.ITEM.getKey(s.getItem())).anyMatch(id->prev.containsKey(id)||next.containsKey(id)))com.github.mcmodderanchor.simplebedrockmodel.v1.client.handler.FirstPersonRenderHandler.reset();}
+  public static Map<Point,Vec> values(ResourceLocation id,Source source,UUID omit){var out=new LinkedHashMap<Point,Vec>();for(var layer:layers.getOrDefault(id,List.of())){if(layer.series().equals(omit)||!layer.source().equals(source.digest))continue;var next=new LinkedHashMap<>(out);try{var clips=new HashSet<String>();for(var e:layer.edits()){var k=e.at();if(!source.bones.contains(k.bone())||!(source.scene.motion().get(k.clip()) instanceof JsonObject))throw new IOException("未知部件或片段");next.put(k,e.value());clips.add(k.clip());}var entries=edits(next);for(String name:clips)applyClip(source.scene.motion().getAsJsonObject(name),name,entries);out=next;}catch(Exception ex){com.mojang.logging.LogUtils.getLogger().warn("无效动作扩展 {} / {}: {}",id,layer.series(),ex.getMessage());}}return out;}
+  public static List<BedrockAnimation> resolve(ItemStack stack,ResourceLocation anim,List<BedrockAnimation> original){if(layers.isEmpty()||original==null||stack.isEmpty())return original;var id=BuiltInRegistries.ITEM.getKey(stack.getItem());if(!layers.containsKey(id))return original;var r=GunResource.compute(stack).getModel();if(!Objects.equals(r.animation,anim))return original;var key=new PathKey(id,r.model,anim);var changes=baked.computeIfAbsent(key,k->{try{var src=source(stack);var entries=NativeMotionPatch.edits(values(id,src,null));if(entries.isEmpty())return Map.of();var tree=GunModelReloadListener.INSTANCE.getModel(r.model).getBaseModel();var out=new HashMap<String,BedrockAnimation>();for(var name:entries.stream().map(e->e.at().clip()).distinct().toList()){var data=applyClip(src.scene.motion().getAsJsonObject(name),name,entries);var def=GunModelReloadListener.INSTANCE.getGson().fromJson(data,BedrockAnimationPOJO.class);out.put(name,BedrockAnimation.createAnimation(name,def,tree));}return Map.copyOf(out);}catch(Exception ex){com.mojang.logging.LogUtils.getLogger().warn("无法合并原生动作 {}",id,ex);return Map.of();}});return changes.isEmpty()?original:original.stream().map(a->changes.getOrDefault(a.getName(),a)).toList();}
+}

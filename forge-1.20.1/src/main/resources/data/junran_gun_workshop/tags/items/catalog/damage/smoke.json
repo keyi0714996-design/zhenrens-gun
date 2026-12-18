@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "junran_hd2:s11_smoke_ammo",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m18_smoke_grenade",
+      "required": false
+    }
+  ]
+}

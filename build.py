@@ -15,7 +15,7 @@ args = parser.parse_args()
 paths = [Path(s.strip()).expanduser().resolve() for s in args.classpath.read_text('utf-8-sig').splitlines() if s.strip()]
 for path in paths:
     if not path.is_file(): parser.error(f'Missing JAR: {path}')
-    if path.name.startswith('junran-gun-workshop-'): parser.error('Remove the old workshop JAR from the classpath')
+    if path.name.startswith(('junran-gun-workshop-', 'zhenrens-gun-')): parser.error('Remove the old workshop JAR from the classpath')
 required = [p for p in paths if p.name.startswith('superbwarfare-0.8.10')]
 if len(required)!=1: parser.error('Supply one Superb Warfare 0.8.10 snapshot JAR')
 superb = required[0]
@@ -57,7 +57,7 @@ with TemporaryDirectory(dir=root/'build') as temp:
     argfile.write_text('\n'.join('"'+str(arg).replace(chr(92),chr(92)*2)+'"' for arg in arguments),encoding='utf8')
     subprocess.run([args.javac,'-J-Dfile.encoding=UTF-8','@'+str(argfile)],check=True)
     version=tomllib.loads((root/'src/main/resources/META-INF/neoforge.mods.toml').read_text(encoding='utf8'))['mods'][0]['version']
-    target = (root/"dist") / f"junran-gun-workshop-{version}.jar"
+    target = (root/"dist") / f"zhenrens-gun-1.21.1-{version}-neoforge.jar"
     target.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(target, "w", ZIP_DEFLATED) as jar:
         jar.writestr("dev/junran/gunworkshop/sh32-plate.bin",plate(root/"src/main/resources/assets/junran_hd2/models/item/sh32.obj"))

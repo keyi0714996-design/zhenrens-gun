@@ -1,0 +1,28 @@
+plugins { id 'net.minecraftforge.gradle' version '6.0.54' }
+group = 'dev.junran'
+version = '0.4.276-forge.1'
+base.archivesName = 'zhenrens-gun-1.20.1'
+java.sourceCompatibility = JavaVersion.VERSION_17
+java.targetCompatibility = JavaVersion.VERSION_17
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+    options.compilerArgs.addAll(['-proc:none','-Xmaxerrs','3500'])
+}
+minecraft { mappings channel: 'official', version: '1.20.1' }
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.22'
+    compileOnly fileTree(dir:'libs', include:'*.jar')
+}
+tasks.named('jar').configure {
+    from('libs/mixinextras-forge-0.5.0.jar') { into 'META-INF/jarjar' }
+    finalizedBy 'reobfJar'
+    manifest.attributes('MixinConfigs': 'junran_gun_workshop.mixins.json')
+}
+tasks.register('classpathFile') {
+    doLast {
+        file('build').mkdirs()
+        file('build/cp.txt').text = sourceSets.main.compileClasspath.asPath
+    }
+}

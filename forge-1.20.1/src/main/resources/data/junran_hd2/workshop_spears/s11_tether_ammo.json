@@ -1,0 +1,21 @@
+{
+  "family": "junran_hd2:s11",
+  "gun": "junran_hd2:s11",
+  "color": "292b31",
+  "marking": "292b31",
+  "speed": 15,
+  "gravity": 0.0245,
+  "drag": 0.94,
+  "damage": 0,
+  "passes": 0,
+  "hard_armor": 12,
+  "stops_tag": "junran_hd2:stops_s11",
+  "flight_ticks": 1200,
+  "embed_ticks": 7200,
+  "headshot": 3,
+  "armor_bypass": 1.0,
+  "payload": "tether",
+  "reel": "junran_hd2:s11_reel",
+  "cable_length": 48,
+  "glass_damage": 60
+}

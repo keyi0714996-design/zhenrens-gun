@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "junran_hd2:s11_tether_ammo",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m84_stun_grenade",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:decoy_grenade",
+      "required": false
+    }
+  ]
+}

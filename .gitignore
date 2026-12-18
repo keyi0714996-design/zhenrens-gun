@@ -6,6 +6,10 @@
 /sbw tacz/
 /.sbw-tacz-cache/
 /evidence/
+/forge-1.20.1/build/
+/forge-1.20.1/libs/
+/forge-1.20.1/.gradle/
+/forge-1.20.1/run/
 *.jar
 *.zip
 *.class

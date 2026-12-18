@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "junran_hd2:s11_ammo",
+      "required": false
+    }
+  ]
+}
