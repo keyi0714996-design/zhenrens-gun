@@ -7,6 +7,8 @@
 | 1.20.1 Forge | [0.4.284-forge.1 预发布](https://github.com/keyi0714996-design/zhenrens-gun/releases/tag/v0.4.284-forge.1) | `0.9.0-mc1.20.1-b66d4f6`，不支持 `0.8.9.2` | Java 17 · Forge 47.4.22 · [前置、联动与测试范围](forge-1.20.1/README.md) |
 | 1.21.1 NeoForge | [0.4.283 预发布](https://github.com/keyi0714996-design/zhenrens-gun/releases/tag/v0.4.283) | `0.8.10-snapshot-mc1.21.1-11dcef11` | Java 21 · NeoForge 21.1.248 · 见下方安装表 |
 
+**工坊源码**：[Forge 1.20.1](forge-1.20.1/src/main) · [NeoForge 1.21.1](src/main) · [下载两版完整源码 ZIP](https://github.com/keyi0714996-design/zhenrens-gun/archive/refs/heads/main.zip)
+
 [操作指南](docs/controls.md) · [枪包安装与支持版本](docs/packs.md) · [NeoForge 编译](docs/build.md) · [Forge 编译](forge-1.20.1/README.md#从源码构建)
 
 两份 JAR 不能混用。旧版文件名中的 `junran` 已更改；物品、资源、存档引用的内部 ID 保持不变。更换加载器时请用独立实例。
@@ -86,4 +88,4 @@ S-11 矛枪、SH-32 盾、焚燃者和 MGX-42 子弹风暴是**内置实验装�
 
 [本版实测范围及 SHA-256](docs/release-0.4.283.md) · [模组元数据](src/main/resources/META-INF/neoforge.mods.toml) · [实验装备](src/main/resources/META-INF/experimental-credits.txt) · [TaCZ 默认特效](src/main/resources/dev/junran/gunworkshop/stockfx/NOTICE.txt) · [TaCZ 默认动作](src/main/resources/dev/junran/gunworkshop/tacz-defaults/NOTICE.txt)
 
-本仓库用于内部测试。第三方模型、声音及其他素材保留各自的权利和来源说明。下载中不附带卓越本体、其他联动模组或社区枪包。
+本仓库公开工坊源码与测试版本。公开可读不改变源码和素材原有的授权条件。第三方模型、声音及其他素材保留各自的权利和来源说明。下载中不附带卓越本体、其他联动模组或社区枪包。
