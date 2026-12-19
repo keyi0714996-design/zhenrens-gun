@@ -22,8 +22,6 @@ public final class DualPistolView {
     private static boolean focus,trigger;private static int inputSlot=-1;private static float hi,prevHi,zoom,prevZoom,run,prevRun;private static Player owner;private static int ticks;
     private static final net.minecraft.world.item.Item[] drawn=new net.minecraft.world.item.Item[2];
     private static final int[] since=new int[2];
-    private static boolean sharedCamera;
-    static boolean usesSharedCamera(){return sharedCamera;}
     private static Player switchOwner;private static int switchSlot,ackDeadline;private static boolean requestedMode;
     private static boolean linked(Player p){boolean synced=DualPistols.linked(p);
         if(p!=switchOwner)return synced;
@@ -64,17 +62,12 @@ public final class DualPistolView {
                               net.minecraft.client.renderer.MultiBufferSource.BufferSource buffers,int light){
             var mc=Minecraft.getInstance();
             if(!DualPistols.paired(p)||mc.getCameraEntity()!=p||mc.screen instanceof com.atsuishio.superbwarfare.client.screens.WeaponEditScreen)return false;
-            // The hands share a camera rotation. Applying it inside the left-hand
-            // mirror reverses yaw and makes the two models converge on turns.
-            boolean previous=sharedCamera;
             pose.pushPose();
             try{
-                PointingReticle.pose(pose,p.getMainHandItem());
-                sharedCamera=true;
+
                 drawHands(p,t,pose,buffers,light);
                 return true;
             }finally{
-                sharedCamera=previous;
                 pose.popPose();
             }
     }

@@ -28,11 +28,18 @@ public final class ReviewedCremator extends RenderType {
             .setTransparencyState(TRANSLUCENT_TRANSPARENCY).setCullState(NO_CULL)
             .setWriteMaskState(COLOR_WRITE).createCompositeState(false));
     }
-    private static ShaderInstance fireShader;
+    // 1.20.1 ShaderInstance.apply restores the JSON blend state after RenderType setup.
+    // Flame sheets, straight-alpha smoke and premultiplied volume share code, not blend factors.
+    private static final ShaderInstance[] shaders=new ShaderInstance[3];
+    private static final int GLOW_PASS=0,SMOKE_PASS=1,VOLUME_PASS=2;
     static void reload(net.minecraftforge.client.event.RegisterShadersEvent event) throws IOException {
-        event.registerShader(new ShaderInstance(event.getResourceProvider(),CrematorPack.id("review_fire"),DefaultVertexFormat.NEW_ENTITY),s->fireShader=s);
+        String[] names={"review_fire","review_fire_smoke","review_fire_volume"};
+        for(int i=0;i<names.length;i++){
+            final int pass=i;
+            event.registerShader(new ShaderInstance(event.getResourceProvider(),CrematorPack.id(names[i]),DefaultVertexFormat.NEW_ENTITY),s->shaders[pass]=s);
+        }
     }
-    static void flowClock(double tick){if(fireShader!=null){var u=fireShader.getUniform("FlowClock");if(u!=null)u.set((float)(tick%32768));}}
+    static void flowClock(double tick){for(var fireShader:shaders)if(fireShader!=null){var u=fireShader.getUniform("FlowClock");if(u!=null)u.set((float)(tick%32768));}}
     // Reciprocal transmission: dst + src * (1-dst). Multiple hot sheets can reach
     // white, while dim orange curls still brighten the wall behind them.
     private static final TransparencyStateShard EMISSION=new TransparencyStateShard("cremator_emission",()->{
@@ -42,7 +49,7 @@ public final class ReviewedCremator extends RenderType {
     },()->{RenderSystem.disableBlend();RenderSystem.defaultBlendFunc();});
     static RenderType fireMaterial(String name,boolean smoke){
         return create(name+(smoke?"_smoke":"_emission"),DefaultVertexFormat.NEW_ENTITY,VertexFormat.Mode.QUADS,32768,false,false,
-            CompositeState.builder().setShaderState(new ShaderStateShard(()->fireShader))
+            CompositeState.builder().setShaderState(new ShaderStateShard(()->shaders[smoke?SMOKE_PASS:GLOW_PASS]))
             .setTextureState(new TextureStateShard(CrematorPack.id("textures/fx/"+name+".png"),true,false))
             .setTransparencyState(smoke?TRANSLUCENT_TRANSPARENCY:EMISSION).setCullState(NO_CULL)
             .setWriteMaskState(COLOR_WRITE).createCompositeState(false));
@@ -52,7 +59,7 @@ public final class ReviewedCremator extends RenderType {
             GlStateManager.SourceFactor.ZERO,GlStateManager.DestFactor.ONE);
     },()->{RenderSystem.disableBlend();RenderSystem.defaultBlendFunc();});
     static final RenderType VOLUME=create("cremator_flow_volume",DefaultVertexFormat.NEW_ENTITY,VertexFormat.Mode.QUADS,131072,false,false,
-        CompositeState.builder().setShaderState(new ShaderStateShard(()->fireShader)).setTextureState(MultiTextureStateShard.builder()
+        CompositeState.builder().setShaderState(new ShaderStateShard(()->shaders[VOLUME_PASS])).setTextureState(MultiTextureStateShard.builder()
             .add(CrematorPack.id("textures/fx/review_core.png"),true,false).add(CrematorPack.id("textures/fx/review_curl.png"),true,false)
             .add(CrematorPack.id("textures/fx/review_flow_noise.png"),true,false).build())
             .setTransparencyState(VOLUME_OVER).setCullState(NO_CULL).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
@@ -90,9 +97,10 @@ public final class ReviewedCremator extends RenderType {
         sceneCamera.set(e.getProjectionMatrix()).mul(e.getPoseStack().last().pose()).invert(worldInverse);
     }
     static void scene(boolean on){
-        if(fireShader==null)return;
-        var mode=fireShader.getUniform("ScenePass");if(mode!=null)mode.set(on?1:0);
-        if(on){var camera=fireShader.getUniform("SceneCamera");if(camera!=null)camera.set(sceneCamera);}
+        for(var fireShader:shaders)if(fireShader!=null){
+            var mode=fireShader.getUniform("ScenePass");if(mode!=null)mode.set(on?1:0);
+            if(on){var camera=fireShader.getUniform("SceneCamera");if(camera!=null)camera.set(sceneCamera);}
+        }
     }
     private static com.mojang.blaze3d.pipeline.TextureTarget terrain;
     static void captureTerrain(){
@@ -111,7 +119,7 @@ public final class ReviewedCremator extends RenderType {
     }
     static void handScene(boolean on){
         scene(on);
-        if(fireShader!=null&&terrain!=null){
+        for(var fireShader:shaders)if(fireShader!=null&&terrain!=null){
             if(on)fireShader.setSampler("TerrainDepth",terrain.getDepthTextureId());
             var mode=fireShader.getUniform("HandTerrain");if(mode!=null)mode.set(on?1:0);
         }

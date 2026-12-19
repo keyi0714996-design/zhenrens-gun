@@ -48,6 +48,8 @@ public final class ImportedBullet extends ProjectileEntity {
         super.defineSynchedData(b);
         b.define(DRAG,.01f).define(DROP,0f).define(LIFE,200).define(TRACER,-1);
     }
+    public boolean workshopLaser(){return laser!=null;}
+    public boolean workshopKinetic(){return laser==null&&guidance==null&&guideTarget==null&&cluster==0&&fuseTicks==0&&igniteTicks==0;}
     public int tracerColor() { return entityData.get(TRACER); }
     public void configure(ShootParameters shot) {
         ProjectileProfile profile = PackBridge.flight(shot.data.stack);

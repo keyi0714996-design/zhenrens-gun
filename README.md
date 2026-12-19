@@ -4,8 +4,8 @@
 
 | 游戏版本 | 工坊与下载 | 对应的卓越 | 环境与联动 |
 | --- | --- | --- | --- |
-| 1.20.1 Forge | [0.4.276-forge.1 预发布](https://github.com/keyi0714996-design/zhenrens-gun/releases/tag/v0.4.276-forge.1) | `0.9.0-mc1.20.1-b66d4f6`，不支持 `0.8.9.2` | Java 17 · Forge 47.4.22 · [前置、联动与测试范围](forge-1.20.1/README.md) |
-| 1.21.1 NeoForge | [0.4.276](https://github.com/keyi0714996-design/zhenrens-gun/releases/tag/v0.4.276) | `0.8.10-snapshot-mc1.21.1-11dcef11` | Java 21 · NeoForge 21.1.248 · 见下方安装表 |
+| 1.20.1 Forge | [0.4.284-forge.1 预发布](https://github.com/keyi0714996-design/zhenrens-gun/releases/tag/v0.4.284-forge.1) | `0.9.0-mc1.20.1-b66d4f6`，不支持 `0.8.9.2` | Java 17 · Forge 47.4.22 · [前置、联动与测试范围](forge-1.20.1/README.md) |
+| 1.21.1 NeoForge | [0.4.283 预发布](https://github.com/keyi0714996-design/zhenrens-gun/releases/tag/v0.4.283) | `0.8.10-snapshot-mc1.21.1-11dcef11` | Java 21 · NeoForge 21.1.248 · 见下方安装表 |
 
 [操作指南](docs/controls.md) · [枪包安装与支持版本](docs/packs.md) · [NeoForge 编译](docs/build.md) · [Forge 编译](forge-1.20.1/README.md#从源码构建)
 
@@ -15,6 +15,18 @@
 
 只玩卓越原生枪械可以跳过枪包导入。**1.20.1 玩家请直接看 [Forge 安装说明](forge-1.20.1/README.md)**，以下依赖和联动表仅适用于 1.21.1。
 
+## 两版更新
+
+两版都调整了近墙连射和换弹时的圆圈准星。Forge 版还修正了准星投影方向与滑铲后头、手和枪偏离身体的问题。[1.20.1 验证范围](forge-1.20.1/README.md) · [1.21.1 验证范围](docs/release-0.4.283.md)。1.21.1 测试实例中另有跑酷动作无法触发的反馈，仍待复测。
+
+## 局部破坏与弹道记录
+
+进入世界按 **Alt + Y → 局部破坏**。房主或管理员可开启方块局部破坏，默认关闭。普通动能弹可以在支持的完整方块上留下孔洞，贯穿时损失速度与伤害；掠过石材和金属时还可能跳弹。破损面默认不再叠加卓越弹孔。
+
+本体与实验武器按注册名预设，未适配枪包按单弹估算。房主可分别设置穿透性、破坏值和有效射程。破坏值只控制孔的半径。穿出目标消耗穿透性。「硬表面跳弹」和「普通动能弹穿过生物」可分别开关。见[逐枪初值与弹种覆盖](docs/impact-profiles.md)。
+
+在 **弹道与破坏规则 → 弹道记录器** 中可单独开启记录，查看自己的弹道、碰撞和跳弹位置。仅查看弹道无需开启方块破坏。详见[设置与试射](docs/controls.md#局部破坏和弹道记录)。
+
 ## 1.21.1 NeoForge 安装
 
 1. 在启动器中新建或选择 **Minecraft 1.21.1 / NeoForge 21.1.248 / Java 21** 实例。开启版本隔离时，请打开这个版本自己的游戏目录。
@@ -23,7 +35,7 @@
 
 | 必装 | 本版测试使用 | 安装说明 |
 | --- | --- | --- |
-| 真人的枪械工坊 | `zhenrens-gun-1.21.1-0.4.276-neoforge.jar` | 下载版本页 **Assets** 中的 `.jar`，不要把 GitHub 的 Source code 压缩包放进 `mods`。 |
+| 真人的枪械工坊 | `zhenrens-gun-1.21.1-0.4.283-neoforge.jar` | 下载版本页 **Assets** 中的 `.jar`，不要把 GitHub 的 Source code 压缩包放进 `mods`。 |
 | [卓越前线 / Superb Warfare](https://www.curseforge.com/minecraft/mc-mods/superb-warfare) | `0.8.10-snapshot-mc1.21.1-11dcef11` | **需要 0.8.10 快照**。链接是项目页，请核对文件名。`0.8.9.x` 不满足工坊声明的 `[0.8.10-snapshot,0.9)`，其他快照也可能改变动画或接口。 |
 | [Kotlin for Forge](https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge/files/8335665) | `5.12.0` | 卓越使用的 Kotlin 加载器，文件名 `kotlinforforge-5.12.0-all.jar`。 |
 
@@ -31,14 +43,13 @@
 
 ## 1.21.1 NeoForge 联动怎么选
 
-下表是 **0.4.276 测试实例中的版本**。标有“客户端”的只需在玩家端安装。范围表示代码或加载器的检查条件，不代表其中每个版本都经过实机验证。
+下表列出 **1.21.1 的参考版本**。标有“客户端”的只需在玩家端安装。范围表示代码或加载器的检查条件，不代表其中每个版本都经过实机验证。
 
 | 推荐程度 | 联动与版本 | 装在哪里、有什么用 |
 | --- | --- | --- |
 | 推荐 | [YetAnotherConfigLib / YACL](https://modrinth.com/mod/yacl/version/7TVdVtxF) `3.8.2+1.21.1-neoforge` | 客户端。提供完整的 **Alt + Y** 图形设置、逐枪调整与联动页。未装时只有简化设置。 |
 | 推荐 | [Bendy Lib](https://github.com/KosmX/bendy-lib) `5.1` | 客户端。让第三人称肘部随握点弯曲。测试文件是 `bendy-lib-forge-5.1.jar`，工坊接受 `5.1 ≤ 版本 < 6`。 |
 | 推荐体力玩法 | [ParCool!](https://www.curseforge.com/minecraft/mc-mods/parcool/files/9415760) `4.0.2.0` | 客户端和服务端。快跑、攀爬、滑铲、翻滚与武器占手联动；负重、开火和屏息共用体力。工坊识别 `4.x`，本表这版要求 NeoForge 至少 `21.1.248`。 |
-| 可选破坏效果 | TaCZ Ballistic / BLOCK-HOLES `1.1.0-beta.7` | 客户端和服务端。让卓越的命中触发弹孔、碎块及局部破坏。适配器只认这一版，文件为 `tacz-block-holes-1.21.1-1.1.0-beta.7.jar`。破坏权限由服务器决定。 |
 | 可选火焰特效 | [Photon 2](https://github.com/Low-Drag-MC/Photon) `2.2.9` + [LDLib2](https://github.com/Low-Drag-MC/LDLib2) `2.2.43` | 客户端特效。用于焚燃者的喷流和粒子碰撞。两者配套安装；此版 Photon 已带 Kilagraph `21.1.0.15`。 |
 | 可选光影 | Iris `1.8.14-beta.1+mc1.21.1` | 客户端。焚燃者区分光影和阴影渲染阶段。仅记录测试组合，具体观感取决于光影包。 |
 
@@ -73,6 +84,6 @@ S-11 矛枪、SH-32 盾、焚燃者和 MGX-42 子弹风暴是**内置实验装�
 
 ## 版本与素材
 
-[本版实测范围及 SHA-256](docs/release-0.4.276.md) · [模组元数据](src/main/resources/META-INF/neoforge.mods.toml) · [实验装备](src/main/resources/META-INF/experimental-credits.txt) · [TaCZ 默认特效](src/main/resources/dev/junran/gunworkshop/stockfx/NOTICE.txt) · [TaCZ 默认动作](src/main/resources/dev/junran/gunworkshop/tacz-defaults/NOTICE.txt)
+[本版实测范围及 SHA-256](docs/release-0.4.283.md) · [模组元数据](src/main/resources/META-INF/neoforge.mods.toml) · [实验装备](src/main/resources/META-INF/experimental-credits.txt) · [TaCZ 默认特效](src/main/resources/dev/junran/gunworkshop/stockfx/NOTICE.txt) · [TaCZ 默认动作](src/main/resources/dev/junran/gunworkshop/tacz-defaults/NOTICE.txt)
 
 本仓库用于内部测试。第三方模型、声音及其他素材保留各自的权利和来源说明。下载中不附带卓越本体、其他联动模组或社区枪包。

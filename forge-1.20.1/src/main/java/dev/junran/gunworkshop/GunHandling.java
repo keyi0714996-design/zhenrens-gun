@@ -133,6 +133,13 @@ public enum GunHandling {
         return null;
     }
 
+    /** A real off-hand animation, not a virtual main hand like the bow. */
+    public static boolean soloOffhand(LivingEntity actor) {
+        if (!(actor instanceof Player) || !actor.getMainHandItem().isEmpty()) return false;
+        var off = actor.getOffhandItem();
+        return off.getItem() instanceof GunItem && (canHoldOneHanded(off) || classify(off)==SIDEARM);
+    }
+
     /** Slot used by SBW before it resolves a possible subweapon. Never swap inventory items. */
     public static ItemStack heldStack(LivingEntity actor) {
         // The empty main hand is on the ledge. Route only this action to the other
@@ -141,7 +148,7 @@ public enum GunHandling {
                 &&FastRun.climbing(actor)&&!actor.isUsingItem()
                 &&(canHoldOneHanded(actor.getOffhandItem())||actor.getOffhandItem().is(tag("micro_smg"))&&!prefersTwo(actor.getOffhandItem())))
             return actor.getOffhandItem();
-        return BallisticShields.reversePair(actor) || exclusiveHand(actor) == InteractionHand.OFF_HAND
+        return soloOffhand(actor) || BallisticShields.reversePair(actor) || exclusiveHand(actor) == InteractionHand.OFF_HAND
                 ? actor.getOffhandItem() : actor.getMainHandItem();
     }
 
@@ -172,11 +179,12 @@ public enum GunHandling {
             java.util.UUID.nameUUIDFromBytes("junran_gun_workshop:single_pistol_aim".getBytes(java.nio.charset.StandardCharsets.UTF_8)),"single_pistol_aim",
             -.10,AttributeModifier.Operation.MULTIPLY_TOTAL);
     private static final AttributeModifier HEAVY_CARRY=new AttributeModifier(java.util.UUID.nameUUIDFromBytes("junran_gun_workshop:cremator_carry".getBytes(java.nio.charset.StandardCharsets.UTF_8)),"junran_gun_workshop:cremator_carry",-.15,AttributeModifier.Operation.MULTIPLY_TOTAL);
-    public static final double SINGLE_AIM_SPREAD_FACTOR=.85;
-
-    public static boolean singleSighted(Player player,ItemStack stack,boolean aiming) {
-        return aiming && (player.getOffhandItem().isEmpty()||exclusiveHand(player)==InteractionHand.MAIN_HAND) && player.getMainHandItem()==stack
-                && singleReady(player) && !GunData.from(stack).reloading();
+    // SBW's steady, standing ADS cone, including the weapon's attachments. Environmental
+    // movement belongs to the direction of the whole shot, not the random cone of each pellet.
+    public static double mechanicalSpread(GunData gun){
+        double base=gun.get(com.atsuishio.superbwarfare.data.gun.GunProp.SPREAD);
+        double rate=gun.get(com.atsuishio.superbwarfare.data.gun.GunProp.ZOOM_SPREAD_RATE);
+        return Math.max(0,base*rate*(gun.isShotgun()?1.14:.45));
     }
 
     static void updateSightedSpeed(PlayerTickEvent event) {if(event.phase!=net.minecraftforge.event.TickEvent.Phase.END)return;

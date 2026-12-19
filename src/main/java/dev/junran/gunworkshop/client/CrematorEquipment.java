@@ -67,7 +67,8 @@ public final class CrematorEquipment extends RenderLayer<AbstractClientPlayer, P
         try{
             float size=Math.min(g.guiWidth()*.48f,g.guiHeight()*.98f);
             pose.translate(g.guiWidth()*.5f,g.guiHeight()*.53f,98);
-            pose.scale(size,size,-size);
+            // GUI Y points down. Flip depth with Y to preserve the gun mesh winding.
+            pose.scale(size,-size,size);
             pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-10));
             pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(71));
             pose.translate(0,0,.59);

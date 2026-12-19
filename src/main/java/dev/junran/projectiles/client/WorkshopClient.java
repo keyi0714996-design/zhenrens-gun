@@ -209,6 +209,7 @@ public final class WorkshopClient {
         bus.addListener((net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent e)->e.registerReloadListener(dev.junran.gunworkshop.client.StudioMountVisibilityView.RELOAD));
         bus.addListener((net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent e)->e.registerReloadListener(new dev.junran.gunworkshop.client.WeaponHudArt()));
         bus.addListener((net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent e)->e.registerReloadListener(new dev.junran.gunworkshop.client.WeaponMuzzleArt()));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(dev.junran.gunworkshop.client.ImpactTooltip::append);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(dev.junran.gunworkshop.client.StudioFlightView::tick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(dev.junran.gunworkshop.client.StudioFlightView::cleanup);
         dev.junran.gunworkshop.client.DualPistolView.register(bus);

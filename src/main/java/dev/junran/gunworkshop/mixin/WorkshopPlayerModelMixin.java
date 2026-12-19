@@ -139,7 +139,9 @@ abstract class WorkshopPlayerModelMixin implements PlayerArmRig.Holder {
             workshop$plainLeft=model.leftArm.storePose();workshop$plainRight=model.rightArm.storePose();
             workshop$plainTactical=true;
             workshop$segments.useCurvedArms(true);
-            workshop$useSegments=CommonGunPose.pose(actor,model,workshop$segments,Mth.clamp(age-actor.tickCount,0,1),age);
+            float part=Mth.clamp(age-actor.tickCount,0,1);
+            workshop$useSegments=CommonGunPose.pose(actor,model,workshop$segments,part,age);
+            if(!slide)CommonGunPose.faceFrontCamera(actor,model,part);
             if(slide&&!workshop$useSegments)dev.junran.projectiles.client.ParkourBridge.carryArm(actor,model,age-actor.tickCount);
             return;
         }
@@ -282,6 +284,7 @@ abstract class WorkshopPlayerModelMixin implements PlayerArmRig.Holder {
         model.leftSleeve.copyFrom(model.leftArm);
         model.rightSleeve.copyFrom(model.rightArm);
         TacticalBody.authored(actor,model,workshop$arms(),bodyMotion,subTick);
+        CommonGunPose.faceFrontCamera(actor,model,subTick);
     }
     @Unique private static void workshop$restore(ModelPart part,PartPose saved) {
         part.setPos(saved.x,saved.y,saved.z);part.setRotation(saved.xRot,saved.yRot,saved.zRot);

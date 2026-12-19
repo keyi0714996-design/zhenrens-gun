@@ -13,7 +13,7 @@ import static dev.junran.gunworkshop.bridge.PackCompiler.obj;
 public final class BridgeFiles {
     public record Choice(String id,String name,String file,String version){}
     public static final List<Choice> choices=new ArrayList<>(); public static final Set<String> disabled=new TreeSet<>();public static boolean enabled=true;
-    static Path prefs;static Path generated;static JsonArray items=new JsonArray(); static final String SCHEMA="bridge-4.10.15";
+    static Path prefs;static Path generated;static JsonArray items=new JsonArray(); static final String SCHEMA="bridge-4.10.17";
     static void atomic(Path tmp,Path dst)throws IOException{try{Files.move(tmp,dst,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}catch(AtomicMoveNotSupportedException x){Files.move(tmp,dst,StandardCopyOption.REPLACE_EXISTING);}}
     public static synchronized void setting(String pack,boolean yes){boolean prev=enabled;var prior=new TreeSet<>(disabled);if(pack==null)enabled=yes;else if(yes)disabled.remove(pack);else disabled.add(pack);try{Files.createDirectories(prefs.getParent());Path tmp=Files.createTempFile(prefs.getParent(),"sbw-settings-",".tmp");Files.writeString(tmp,JSON.toJson(obj("enabled",enabled,"disabled",disabled)));atomic(tmp,prefs);}catch(IOException e){disabled.clear();disabled.addAll(prior);enabled=prev;throw new UncheckedIOException(e);}}
     private static Path input,rescan;

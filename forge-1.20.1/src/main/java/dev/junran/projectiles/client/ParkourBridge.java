@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.util.Mth;
 import java.util.*;
+import org.joml.Quaternionf;
 
 /** Physical arms, independent of the main/offhand inventory slots. Client thread only. */
 public final class ParkourBridge {
@@ -23,6 +24,7 @@ public final class ParkourBridge {
         float previousFocus,focus;
         float rollPrevious,rollCurrent;
         int rollSide;
+        Quaternionf rootCorrection;
         float wallYaw;
         int lastTick=-1;
     }
@@ -104,11 +106,20 @@ public final class ParkourBridge {
         if(s!=null)s.claims.remove(action);
     }
     private static State state(LivingEntity actor){
-        if(!(actor instanceof Player p)||players.isEmpty())return null;
+        if(!(actor instanceof Player p))return null;
         if(!p.isAlive()||p.isRemoved()||!WorkshopOptions.PARKOUR_HANDS.get()){
             forget(p);return null;
         }
-        return players.get(p);
+        // Forge uses ParCool 3, not the NeoForge action listener. Read the same
+        // live slide flag as input, including release/interrupt within a tick.
+        var state=players.get(p);
+        var previous=state==null?null:state.claims.get("Slide");
+        if(FastRun.sliding(p)){
+            if(previous==null||previous.until()!=p.tickCount)claim(p,"Slide",0,0);
+            return players.get(p);
+        }
+        if(previous!=null)release(p,"Slide");
+        return state;
     }
     public static int occupied(LivingEntity actor){
         var s=state(actor);
@@ -182,6 +193,17 @@ public final class ParkourBridge {
         if(s==null||occupied(actor)!=balanceArm(actor)||!s.claims.containsKey("Slide"))return null;
         if(!actor.getMainHandItem().isEmpty())return InteractionHand.MAIN_HAND;
         return actor.getOffhandItem().isEmpty()?null:InteractionHand.OFF_HAND;
+    }
+    public static void rootCorrection(Player player,Quaternionf correction){
+        var s=players.get(player);
+        if(s!=null)s.rootCorrection=correction;
+    }
+    static Quaternionf takeRootCorrection(LivingEntity actor){
+        var s=players.get(actor);
+        if(s==null||s.rootCorrection==null)return new Quaternionf();
+        var correction=s.rootCorrection;
+        s.rootCorrection=null;
+        return correction;
     }
     public static boolean slideRig(LivingEntity actor){
         var hand=slideHand(actor);

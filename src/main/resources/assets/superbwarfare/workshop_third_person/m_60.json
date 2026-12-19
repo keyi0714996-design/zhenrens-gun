@@ -1,0 +1,64 @@
+{
+  "idle": {
+    "main":    [-26.0,  10.0,  0.0],
+    "support": [-42.0, -22.0, -4.0]
+  },
+  "reload": [
+    {"at": 0.2,  "arms": {"main": [-22.0,  16.0,  4.0], "support": [-36.0, -18.0, -2.0]}, "elbows": null},
+    {"at": 0.5,  "arms": {"main": [-16.0,  23.0,  9.0], "support": [-30.0, -12.0,  0.0]}, "elbows": null},
+    {"at": 0.75, "arms": {"main": [-19.0,  18.0,  5.0], "support": [-34.0, -16.0, -2.0]}, "elbows": null},
+    {"at": 1.0,  "arms": {"main": [-26.0,  10.0,  0.0], "support": [-42.0, -22.0, -4.0]}, "elbows": null}
+  ],
+  "proneReload": [
+    {"at": 0.2,  "arms": {"main": [-16.0,  12.0,  3.0], "support": [-26.0, -14.0, -2.0]}, "elbows": null},
+    {"at": 0.5,  "arms": {"main": [-11.0,  18.0,  7.0], "support": [-20.0,  -9.0,  0.0]}, "elbows": null},
+    {"at": 0.75, "arms": {"main": [-13.0,  15.0,  4.0], "support": [-23.0, -12.0, -2.0]}, "elbows": null},
+    {"at": 1.0,  "arms": {"main": [-18.0,  10.0,  0.0], "support": [-27.0, -15.0, -3.0]}, "elbows": null}
+  ],
+  "fire": [
+    {"at": 0.06, "arms": {"main": [-24.0,   7.0, -2.0], "support": [-40.0, -22.0, -4.0]}, "elbows": null},
+    {"at": 0.3,  "arms": {"main": [-25.0,   8.5, -1.0], "support": [-41.0, -22.0, -4.0]}, "elbows": null},
+    {"at": 1.0,  "arms": {"main": [-26.0,  10.0,  0.0], "support": [-42.0, -22.0, -4.0]}, "elbows": null}
+  ],
+  "fireTicks": 6.0,
+  "prone": {
+    "main":    [-18.0,  10.0,  0.0],
+    "support": [-27.0, -15.0, -3.0]
+  },
+  "gripBones": {},
+  "proneLegs": {},
+  "worldClips": {
+    "idle":   "idle",
+    "empty":  "idle",
+    "reload": "reload",
+    "fire":   "shoot"
+  },
+  "heldRig": {
+    "length": 0.0,
+    "standingYaw": 10.0,
+    "stock":   "qiangtuo",
+    "tip":     "muzzle_pos",
+    "top":     "iron_view",
+    "trigger": "righthand_pos",
+    "forearm": "lefthand_pos",
+    "standing": {
+      "axis":          [0.0,  0.04, 0.9992],
+      "up":            [0.0,  1.0,  0.0],
+      "offset":        [0.0,  0.2, -1.5],
+      "shoulderLead":  3.0,
+      "mainElbow":     [ 2.0,  5.5, -3.0],
+      "supportElbow":  [-3.0,  6.5,  4.5],
+      "groundDrop":    0.0
+    },
+    "prone": {
+      "axis":          [0.0,  0.0,  1.0],
+      "up":            [0.0,  1.0,  0.0],
+      "offset":        [0.0, -2.0, -1.5],
+      "shoulderLead":  2.5,
+      "mainElbow":     [ 2.0,  3.5, -3.0],
+      "supportElbow":  [-3.0,  4.5,  4.0],
+      "groundDrop":    4.0
+    }
+  },
+  "holdSupportOnReload": true
+}

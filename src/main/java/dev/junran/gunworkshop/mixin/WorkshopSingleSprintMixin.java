@@ -17,16 +17,16 @@ abstract class WorkshopSingleSprintMixin {
     private void workshop$pointing(double power,org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci){
         dev.junran.gunworkshop.client.PointingReticle.beforeShot();
     }
-    // Change only the two inputs of the spread interpolation, never the camera, zoom flag or pellet pattern.
-    @ModifyArg(method="handleGunShoot",at=@At(value="INVOKE",
-            target="Lcom/atsuishio/superbwarfare/data/gun/GunData;zoomSpreadRateFor(ZLnet/minecraft/world/entity/Entity;)D"),index=0)
-    private boolean workshop$spreadProfile(boolean zoom){
-        return zoom||!dev.junran.gunworkshop.MuzzleOrigin.Rule.HIP_SPREAD.enabled(net.minecraft.client.Minecraft.getInstance().level);
-    }
-    @com.llamalad7.mixinextras.injector.ModifyExpressionValue(method="handleGunShoot",at=@At(value="FIELD",
-            target="Lcom/atsuishio/superbwarfare/event/ClientEventHandler;zoomTime:D",ordinal=0))
-    private double workshop$spreadBlend(double zoomTime){
-        return dev.junran.gunworkshop.MuzzleOrigin.Rule.HIP_SPREAD.enabled(net.minecraft.client.Minecraft.getInstance().level)?zoomTime:1;
+    // Do not inherit SBW's previous-frame interpolation (it changes with zoom, posture and even the last gun).
+    @com.llamalad7.mixinextras.injector.ModifyExpressionValue(method="handleClientShoot",at=@At(value="FIELD",
+            target="Lcom/atsuishio/superbwarfare/event/ClientEventHandler;gunSpread:D"))
+    private double workshop$mechanical(double original){
+        var player=net.minecraft.client.Minecraft.getInstance().player;
+        if(player==null||player.isPassenger())return original;
+        var stack=com.atsuishio.superbwarfare.data.gun.ActiveGun.stackOf(player);
+        if(!com.atsuishio.superbwarfare.item.gun.GunItem.isOperable(stack))return original;
+        var gun=com.atsuishio.superbwarfare.data.gun.GunData.from(stack);
+        return dev.junran.gunworkshop.MuzzleOrigin.standard(stack,gun)?GunHandling.mechanicalSpread(gun):original;
     }
     // SBW plays its entry/exit clip at full strength even with both sprint weights
     // at zero. Use its custom-pose gate for the whole pass, including transitions.

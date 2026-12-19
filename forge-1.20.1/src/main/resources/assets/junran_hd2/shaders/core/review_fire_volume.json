@@ -1,0 +1,13 @@
+{
+  "blend":{"func":"add","srcrgb":"1","dstrgb":"1-srcalpha","srcalpha":"0","dstalpha":"1"},
+  "vertex":"junran_hd2:review_fire","fragment":"junran_hd2:review_fire",
+  "samplers":[{"name":"Sampler0"},{"name":"Sampler1"},{"name":"Sampler2"},{"name":"TerrainDepth"}],
+  "uniforms":[
+    {"name":"ScenePass","type":"int","count":1,"values":[0]},
+    {"name":"HandTerrain","type":"int","count":1,"values":[0]},
+    {"name":"SceneCamera","type":"matrix4x4","count":16,"values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+    {"name":"FlowClock","type":"float","count":1,"values":[0]},
+    {"name":"ModelViewMat","type":"matrix4x4","count":16,"values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+    {"name":"ProjMat","type":"matrix4x4","count":16,"values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]}
+  ]
+}

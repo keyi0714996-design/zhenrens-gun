@@ -100,8 +100,7 @@ public final class DualPistols {
         if(PairReload.turning(p)||gun.reloading()||gun.shootTimer.get()>0||p.getCooldowns().isOnCooldown(stack.getItem())||last!=Long.MIN_VALUE&&now>=last&&now-last<Math.ceil(1200./Math.max(1,gun.get(GunProp.RPM))))return false;
         if(stack.is(RoundLoading.REVOLVERS)&&!RevolverCylinder.ready(stack,now))return false;
         if(aim||linked(p)){if(readyCount(gun)==0){PairReload.auto(p,stack);return false;}}
-        boolean focusSpread=aim||!MuzzleOrigin.Rule.HIP_SPREAD.enabled(p.level());
-        CowboyDraw.dispatch(p,gun,gun.get(GunProp.SPREAD)*(focusSpread?.80:1),aim);
+        CowboyDraw.dispatch(p,gun,GunHandling.mechanicalSpread(gun),aim);
         boolean shot=WorkshopShot.time(stack)==now && last!=now;
         if(linked(p)&&readyCount(gun)==0&&!FastRun.sliding(p))PairReload.auto(p,stack);return shot;
     }

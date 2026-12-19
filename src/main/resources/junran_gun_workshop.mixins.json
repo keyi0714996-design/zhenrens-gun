@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "BlockHoleTraceMixin",
+    "ImpactReplacementMixin",
     "ImportedMeleePriorityMixin",
     "WorkshopSubWeaponFactoryMixin",
     "WorkshopSubWeaponStateMixin",
@@ -23,7 +24,6 @@
     "WorkshopRoundLoadMixin",
     "WorkshopCylinderCoverMixin",
     "WorkshopIterationMixin",
-    "WorkshopPistolAimMixin",
     "PhysicalReserveMixin",
     "PhysicalGunSupplyMixin",
     "PhysicalAmmoItemMixin",
@@ -32,8 +32,7 @@
     "ImportedScopeAdapterMixin",
     "GunSlotSnapshotMixin",
     "DualEditModeMixin",
-    "ImpactSourceMixin",
-    "ImpactRecoveryMixin"
+    "ImpactSourceMixin"
   ],
   "client": [
     "StudioLocatorVisibilityMixin",
@@ -61,6 +60,7 @@
     "ShieldUseInputMixin",
     "WorkshopGunRendererMixin",
     "WorkshopRoundClickMixin",
+    "WorkshopBulletDecalMixin",
     "WorkshopPlayerModelMixin",
     "WorkshopChestArmorMixin",
     "WorkshopPlayerRendererMixin",

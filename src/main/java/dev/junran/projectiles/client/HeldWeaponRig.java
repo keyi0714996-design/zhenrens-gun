@@ -20,6 +20,18 @@ public record HeldWeaponRig(float length,float standingYaw,String stock,String t
         var bone=model.getGlobalTransform(name);
         return bone==null ? null : bone.getTranslation(new Vector3f());
     }
+    /** Models do not share stock names. Try the authored bone, then the source-standard
+     *  locators, so a misnamed entry degrades to a usable rig instead of no rig at all. */
+    private static Vector3f locator(GeoGunModel model,String name,String... fallbacks) {
+        var found=locator(model,name);
+        if(found!=null)return found;
+        for(String next:fallbacks){
+            if(next.equals(name))continue;
+            found=locator(model,next);
+            if(found!=null)return found;
+        }
+        return null;
+    }
     static Matrix3f basis(Vector3f direction,Vector3f up) {
         var side=new Vector3f(up).cross(direction).normalize();
         return new Matrix3f().setColumn(0,side)
@@ -40,8 +52,11 @@ public record HeldWeaponRig(float length,float standingYaw,String stock,String t
         return composed+AimStance.turn(Mth.wrapDegrees(head+authored-composed),18f);
     }
     public Placement place(LivingEntity wearer,GeoGunModel model,Vector3f grip,float partial) {
-        var butt=locator(model,stock);var muzzle=locator(model,tip);var upper=locator(model,top);
-        var rear=locator(model,trigger);var rest=locator(model,forearm);
+        var butt=locator(model,stock,"root","thirdperson_hand");
+        var muzzle=locator(model,tip,"muzzle_pos","flare","root");
+        var upper=locator(model,top,"iron_view","sight","root");
+        var rear=locator(model,trigger,"righthand_pos","thirdperson_hand");
+        var rest=locator(model,forearm,"lefthand_pos","righthand_pos","thirdperson_hand");
         if(butt==null || muzzle==null || upper==null || rear==null || rest==null)return null;
         var from=new Vector3f(muzzle).sub(butt);
         float span=from.length();

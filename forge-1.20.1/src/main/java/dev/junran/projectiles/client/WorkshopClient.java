@@ -204,6 +204,7 @@ public final class WorkshopClient {
         bus.addListener((net.minecraftforge.client.event.RegisterClientReloadListenersEvent e)->e.registerReloadListener(dev.junran.gunworkshop.client.StudioMountVisibilityView.RELOAD));
         bus.addListener((net.minecraftforge.client.event.RegisterClientReloadListenersEvent e)->e.registerReloadListener(new dev.junran.gunworkshop.client.WeaponHudArt()));
         bus.addListener((net.minecraftforge.client.event.RegisterClientReloadListenersEvent e)->e.registerReloadListener(new dev.junran.gunworkshop.client.WeaponMuzzleArt()));
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(dev.junran.gunworkshop.client.ImpactTooltip::append);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(dev.junran.gunworkshop.client.StudioFlightView::tick);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(dev.junran.gunworkshop.client.StudioFlightView::cleanup);
         dev.junran.gunworkshop.client.DualPistolView.register(bus);

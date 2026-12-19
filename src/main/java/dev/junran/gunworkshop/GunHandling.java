@@ -172,11 +172,12 @@ public enum GunHandling {
             ResourceLocation.fromNamespaceAndPath("junran_gun_workshop","single_pistol_aim"),
             -.10,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     private static final AttributeModifier HEAVY_CARRY=new AttributeModifier(ResourceLocation.parse("junran_gun_workshop:cremator_carry"),-.15,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-    public static final double SINGLE_AIM_SPREAD_FACTOR=.85;
-
-    public static boolean singleSighted(Player player,ItemStack stack,boolean aiming) {
-        return aiming && (player.getOffhandItem().isEmpty()||exclusiveHand(player)==InteractionHand.MAIN_HAND) && player.getMainHandItem()==stack
-                && singleReady(player) && !GunData.from(stack).reloading();
+    // SBW's steady, standing ADS cone, including the weapon's attachments. Environmental
+    // movement belongs to the direction of the whole shot, not the random cone of each pellet.
+    public static double mechanicalSpread(GunData gun){
+        double base=gun.get(com.atsuishio.superbwarfare.data.gun.GunProp.SPREAD);
+        double rate=gun.get(com.atsuishio.superbwarfare.data.gun.GunProp.ZOOM_SPREAD_RATE);
+        return Math.max(0,base*rate*(gun.isShotgun()?1.14:.45));
     }
 
     static void updateSightedSpeed(PlayerTickEvent.Post event) {

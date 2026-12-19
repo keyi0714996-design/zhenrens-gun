@@ -14,7 +14,7 @@ final class LedgePose {
     static void apply(Player player,PlayerModel<?> model,boolean left,float t,float focus){
         // ParCool rolls and turns the entire skin independently of Minecraft's body yaw.
         // Undo the actual rendered root, including the transition between wall poses.
-        var inverse=ParkourRoll.SkinRoot.inverse(player);
+        var inverse=ParkourBridge.takeRootCorrection(player);
         if(!inverse.isFinite())return;
         float body=Mth.rotLerp(t,player.yBodyRotO,player.yBodyRot);
         float view=player.isLocalPlayer()?player.getViewYRot(t):Mth.rotLerp(t,player.yHeadRotO,player.yHeadRot);

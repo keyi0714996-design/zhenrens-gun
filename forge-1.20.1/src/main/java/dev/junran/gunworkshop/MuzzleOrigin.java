@@ -31,32 +31,31 @@ import dev.junran.forge.RegisterPayloadHandlersEvent;
 /** World rules and short-lived local samples. World transforms are built on the server. */
 public final class MuzzleOrigin {
     private MuzzleOrigin() {}
-    private static final int HIP=1, ADS=2, EDIT=4, INHERIT=32;
+    private static final int HIP=1, ADS=2, EDIT=4;
     public enum Rule {
         POINTING(8,false,"directional"), HIP_SPREAD(16,true,"hipSpread");
         final int bit;
-        public final boolean initial;
+        private final boolean initial;
+        public boolean defaultOn(){return this==POINTING||initial;}
         public final String key;
         Rule(int bit,boolean initial,String key){this.bit=bit;this.initial=initial;this.key=key;}
-        // New bits encode deviations from the 211 defaults. Old saves have neither.
+        // Wire polarity is fixed for compatibility; it is not the world default.
         public boolean enabled(Level level){return initial^((flags(level)&bit)!=0);}
         public Request set(boolean on){return new Request(on!=initial?bit:-bit);}
     }
     private static final Map<Level,Integer> synced=new WeakHashMap<>();
     private static final class Rules extends SavedData {
-        int mask=HIP;
-        boolean pointingExplicit;
+        int mask=HIP|Rule.POINTING.bit;
         static final java.util.function.Function<net.minecraft.nbt.CompoundTag,Rules> FACTORY=tag->{
             var rules=new Rules();
-            if(tag.contains("Modes"))rules.mask=tag.getInt("Modes")&(HIP|ADS);
-            rules.pointingExplicit=tag.contains(Rule.POINTING.key);
-            for(var rule:Rule.values())if(tag.contains(rule.key)&&tag.getBoolean(rule.key)!=rule.initial)rules.mask|=rule.bit;
+            if(tag.contains("Modes"))rules.mask=(rules.mask&~(HIP|ADS))|(tag.getInt("Modes")&(HIP|ADS));
+            for(var rule:Rule.values())if(tag.contains(rule.key))
+                rules.mask=tag.getBoolean(rule.key)!=rule.initial?rules.mask|rule.bit:rules.mask&~rule.bit;
             return rules;
         };
         @Override public CompoundTag save(CompoundTag tag){
             tag.putInt("Modes",mask&(HIP|ADS));
-            // Saving another rule must not turn the host's session preference into a world override.
-            for(var rule:Rule.values())if(rule!=Rule.POINTING||pointingExplicit)
+            for(var rule:Rule.values())
                 tag.putBoolean(rule.key,rule.initial^((mask&rule.bit)!=0));
             return tag;
         }
@@ -72,19 +71,9 @@ public final class MuzzleOrigin {
     }
     public static boolean editable(Level level){return (synced.getOrDefault(level,0)&EDIT)!=0;}
     private static boolean mayEdit(ServerPlayer p){return p.hasPermissions(2)||p.server.isSingleplayerOwner(p.getGameProfile());}
-    private static boolean inherits(ServerPlayer p,Rules r){
-        return !r.pointingExplicit&&!p.server.isDedicatedServer()&&p.server.isSingleplayerOwner(p.getGameProfile());
-    }
-    public static boolean inherits(Level level){return (synced.getOrDefault(level,0)&INHERIT)!=0;}
-    // Client: negotiate only when the integrated server has advertised an unconfigured world.
-    public static void syncPreference(Level level){
-        if(!inherits(level))return;
-        boolean hold=WorkshopOptions.RETURN_MODE.get()==WorkshopOptions.ReturnMode.HOLD;
-        if(hold!=Rule.POINTING.enabled(level))PacketDistributor.sendToServer(new Request(hold?INHERIT:-INHERIT));
-    }
     private static void sync(ServerPlayer p){
         var r=rules(p.serverLevel());
-        PacketDistributor.sendToPlayer(p,new State(r.mask|(mayEdit(p)?EDIT:0)|(inherits(p,r)?INHERIT:0)));
+        PacketDistributor.sendToPlayer(p,new State(r.mask|(mayEdit(p)?EDIT:0)));
     }
     public record Request(int change) implements CustomPacketPayload {
         static final Type<Request> ID=new Type<>(Request.class,new ResourceLocation("junran_gun_workshop:muzzle_rule"));
@@ -169,7 +158,6 @@ public final class MuzzleOrigin {
             reg.playToClient(State.ID,ByteBufCodecs.VAR_INT.map(State::new,State::flags),(msg,ctx)->{
                 var level=ctx.player().level();
                 synced.put(level,msg.flags);
-                syncPreference(level);
             });
             reg.playToServer(Socket.ID,Socket.CODEC,(msg,ctx)->{
                 if(ctx.player() instanceof ServerPlayer p)receive(p,msg);
@@ -182,15 +170,11 @@ public final class MuzzleOrigin {
                 int delta=msg.change;
                 int bit=Math.abs(delta);
                 var r=rules(p.serverLevel());
-                boolean preference=bit==INHERIT&&inherits(p,r);
-                if((preference||bit==HIP||bit==ADS||bit==Rule.POINTING.bit||bit==Rule.HIP_SPREAD.bit)&&mayEdit(p)){
-                    if(preference)bit=Rule.POINTING.bit;
+                if((bit==HIP||bit==ADS||bit==Rule.POINTING.bit||bit==Rule.HIP_SPREAD.bit)&&mayEdit(p)){
                     int next=delta>0?r.mask|bit:r.mask&~bit;
-                    boolean pin=!preference&&bit==Rule.POINTING.bit&&!r.pointingExplicit;
-                    if(r.mask!=next||pin){
+                    if(r.mask!=next){
                         r.mask=next;
-                        if(pin)r.pointingExplicit=true;
-                        if(!preference)r.setDirty();
+                        r.setDirty();
                         if((next&(HIP|ADS))==0)samples.clear();
                         if((next&Rule.POINTING.bit)==0)points.clear();
                         p.server.getPlayerList().getPlayers().forEach(MuzzleOrigin::sync);
@@ -220,6 +204,10 @@ public final class MuzzleOrigin {
         return shot.copy(shot.ammoSupplier,p,shot.level,shot.shootPosition,dir,shot.data,shot.spread,
                 shot.zoom,shot.targetEntityUUID,shot.targetPos,shot.power,shot.mounted);
     }
+    public static boolean standard(ItemStack stack,GunData gun){
+        return !gun.meleeOnly()&&!CrematorPack.isGun(stack)&&!stack.is(SpearLoading.SINGLE_SHAFT)
+                &&!dev.junran.projectiles.BowShaftRules.bocek(stack);
+    }
     public static ShootParameters apply(ShootParameters shot,ShootParameters peek){
         if(!(shot.shooter instanceof ServerPlayer p)||p.isPassenger()
                 ||p.isSpectator()||!p.isAlive()||shot.level!=p.level())return peek;
@@ -229,6 +217,11 @@ public final class MuzzleOrigin {
         Vec3 eye=p.getEyePosition();
         if(eye.distanceToSqr(shot.shootPosition)>.01)return peek; // respect custom launchers
         int hand=stack==p.getOffhandItem()?1:0;
+        if(peek.targetEntityUUID==null&&peek.targetPos==null&&standard(stack,peek.data)){
+            double cone=GunHandling.mechanicalSpread(peek.data);
+            if(peek.spread!=cone)peek=peek.copy(peek.ammoSupplier,p,peek.level,peek.shootPosition,peek.shootDirection,peek.data,cone,
+                    peek.zoom,null,null,peek.power,peek.mounted);
+        }
         peek=point(p,peek,hand);
         var hands=samples.get(p);
         if(hands==null||!enabled(shot.level,shot.zoom))return peek;

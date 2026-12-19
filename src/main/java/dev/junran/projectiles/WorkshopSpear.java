@@ -226,6 +226,7 @@ public final class WorkshopSpear extends Projectile {
             return;
         }
         Vec3 start = position(), step = getDeltaMovement(), end = start.add(step);
+        dev.junran.gunworkshop.BlockHoles.track(world,this,start);
         var wall = world.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
         boolean blocked = wall.getType() != HitResult.Type.MISS;
         Vec3 limit = blocked ? wall.getLocation() : end;

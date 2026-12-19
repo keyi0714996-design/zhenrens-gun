@@ -8,7 +8,6 @@ import net.minecraftforge.fml.ModList;
 /** Shared by the YACL page, the native settings browser and the fallback screen. */
 enum LinkProvider {
     SBW("superbwarfare","SBW"),
-    HOLES("visceral_block_holes","BLOCK-HOLES"),
     PHOTON("photon","Photon 2"),
     PARCOOL("parcool","ParCool");
 
@@ -21,7 +20,7 @@ enum LinkProvider {
     boolean available(){
         return installed() && switch(this){
             case SBW -> true;
-            case HOLES, PHOTON -> false;
+            case PHOTON -> false;
             case PARCOOL -> FastRun.available();
         };
     }
@@ -35,7 +34,7 @@ enum LinkProvider {
     }
     static boolean impactReady(){
         int f=holeFlags();
-        return HOLES.available() && (f&8)!=0 && (f&3)==2;
+        return (f&8)!=0 && (f&3)==2;
     }
     static boolean canEditImpact(){return impactReady() && (holeFlags()&16)!=0;}
 }

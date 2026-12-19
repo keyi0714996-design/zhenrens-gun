@@ -147,7 +147,7 @@ public final class TacticalBody {
         }
     }
     private static final WeakHashMap<ModelPart,Float> knees=new WeakHashMap<>();
-    private static final boolean CURVE=false;
+    private static final boolean CURVE=net.minecraftforge.fml.ModList.get().isLoaded("bendylib");
     private static final float OFFSET=2/.9375f;
     private static float crouch(Player p,float pt){
         boolean down=p.isCrouching();
@@ -340,6 +340,7 @@ public final class TacticalBody {
             if(previous==null)return;
             knees.remove(part);
         }else knees.put(part,angle);
+        TacticalKnee.apply(part,angle);
     }
     public static void reset(PlayerModel<?> m){
         if(!CURVE||knees.isEmpty())return;

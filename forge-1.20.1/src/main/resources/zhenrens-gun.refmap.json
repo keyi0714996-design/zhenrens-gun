@@ -1,5 +1,6 @@
 {
   "mappings": {
+    "dev/junran/gunworkshop/mixin/ImpactReplacementMixin": {"setBlockState": "m_6978_"},
     "dev/junran/gunworkshop/mixin/BlockHoleTraceMixin": {
       "tick": "m_8119_"
     },
@@ -108,6 +109,9 @@
     "dev/junran/gunworkshop/mixin/WorkshopNativeRoundsMixin": {
       "Lnet/minecraft/client/player/LocalPlayer;isSprinting()Z": "Lnet/minecraft/client/player/LocalPlayer;m_20142_()Z"
     },
+    "dev/junran/gunworkshop/mixin/WorkshopPlayerResetMixin": {
+      "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V": "m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V"
+    },
     "dev/junran/gunworkshop/mixin/WorkshopPlayerModelMixin": {
       "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V": "m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V",
       "translateToHand": "m_6002_"
@@ -130,6 +134,7 @@
   },
   "data": {
     "searge": {
+      "dev/junran/gunworkshop/mixin/ImpactReplacementMixin": {"setBlockState": "m_6978_"},
       "dev/junran/gunworkshop/mixin/BlockHoleTraceMixin": {
         "tick": "m_8119_"
       },
@@ -237,6 +242,9 @@
       },
       "dev/junran/gunworkshop/mixin/WorkshopNativeRoundsMixin": {
         "Lnet/minecraft/client/player/LocalPlayer;isSprinting()Z": "Lnet/minecraft/client/player/LocalPlayer;m_20142_()Z"
+      },
+      "dev/junran/gunworkshop/mixin/WorkshopPlayerResetMixin": {
+        "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V": "m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V"
       },
       "dev/junran/gunworkshop/mixin/WorkshopPlayerModelMixin": {
         "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V": "m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V",

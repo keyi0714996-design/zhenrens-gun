@@ -75,12 +75,13 @@ abstract class WorkshopGunRendererMixin implements CommonGunPose.MountTransform 
         slice=@Slice(from=@At(value="INVOKE",ordinal=0,target="Lcom/atsuishio/superbwarfare/tools/MinecraftUtil;getLocalPlayer()Lnet/minecraft/client/player/LocalPlayer;"),
         to=@At(value="INVOKE",ordinal=0,target="Lcom/atsuishio/superbwarfare/client/renderer/gun/MuzzleFlashRenderer;renderShot(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lorg/joml/Matrix4f;FFLkotlin/jvm/functions/Function3;)V")),require=2,allow=2)
     private net.minecraft.world.InteractionHand workshop$flashHand(net.minecraft.world.InteractionHand authored){
-        var hand=ShieldFirstPerson.animationHand();return hand!=null&&dev.junran.gunworkshop.DualPistols.paired(net.minecraft.client.Minecraft.getInstance().player)?hand:authored;
+        var hand=ShieldFirstPerson.animationHand();var p=net.minecraft.client.Minecraft.getInstance().player;
+        return hand!=null&&(dev.junran.gunworkshop.DualPistols.paired(p)||dev.junran.gunworkshop.GunHandling.soloOffhand(p))?hand:authored;
     }
     @com.llamalad7.mixinextras.injector.ModifyExpressionValue(method="renderModel",at=@At(value="INVOKE",target="Lcom/atsuishio/superbwarfare/client/renderer/gun/GunRenderContext;isMainArm()Z"))
     private boolean workshop$pairedWorldFlash(boolean main){
         var actor=GunRenderContext.entity();
-        return main||dev.junran.gunworkshop.DualPistols.paired(actor)
+        return main||dev.junran.gunworkshop.GunHandling.soloOffhand(actor)||dev.junran.gunworkshop.DualPistols.paired(actor)
                 ||dev.junran.gunworkshop.GunHandling.exclusiveHand(actor)==net.minecraft.world.InteractionHand.OFF_HAND;
     }
     @Redirect(method="submitMuzzleSample",at=@At(value="INVOKE",target="Lcom/atsuishio/superbwarfare/data/gun/ActiveGun;stackOf(Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/item/ItemStack;"))
@@ -145,7 +146,6 @@ abstract class WorkshopGunRendererMixin implements CommonGunPose.MountTransform 
         if(view.firstPerson()||lower>0)matrices.pushPose();
         try{
             if(lower>0)dev.junran.projectiles.client.ParkourBridge.lowerWorld(matrices,lower);
-            if(view.firstPerson())dev.junran.gunworkshop.client.PointingReticle.pose(matrices,stack);
             original.call(matrices,view,stack,buffers,light,overlay,partial);
         }
         finally{if(view.firstPerson()||lower>0)matrices.popPose();

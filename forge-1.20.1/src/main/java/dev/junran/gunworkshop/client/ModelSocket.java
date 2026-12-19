@@ -20,16 +20,56 @@ import org.joml.Matrix4f;
 /** Sample both SBW render passes after animation, including the active attachment's transform. */
 public final class ModelSocket {
     private ModelSocket(){}
-    private record Sent(LocalPlayer player,ItemStack held,int slot,int tick,CameraType view,MuzzleOrigin.Socket socket){}
+    private record Sent(LocalPlayer player,int slot,int tick,CameraType view,
+                        MuzzleOrigin.Socket socket,MuzzleOrigin.Socket ready,int readyTick,
+                        boolean waitingForReady,Release release){
+        boolean sameGun(LocalPlayer p,java.util.UUID id){
+            return player==p&&slot==p.getInventory().selected&&view==Minecraft.getInstance().options.getCameraType()
+                    &&tick<=p.tickCount&&socket.gun().equals(id);
+        }
+        boolean matches(LocalPlayer p,java.util.UUID id){
+            return p.tickCount-tick<=5&&sameGun(p,id);
+        }
+        // Tick catch-up can age the last render sample during a reload. Only the local
+        // ready pose may bridge that gap, never the shot socket or its refresh deadline.
+        boolean resume(LocalPlayer p,java.util.UUID id){
+            return p.tickCount-tick<=20&&sameGun(p,id);
+        }
+    }
+    // Only decay the small local jump at reload completion. Mouse input, the live shot
+    // origin and the server packet are never interpolated. A new gun/view drops the offset.
+    private record Release(long start,float right,float up,float forward){
+        private static final long DURATION=140_000_000L;
+        static Release from(MuzzleOrigin.Socket before,MuzzleOrigin.Socket after){
+            float x=before.right()-after.right(),y=before.up()-after.up(),z=before.forward()-after.forward();
+            return x*x+y*y+z*z<=.01f?new Release(System.nanoTime(),x,y,z):null;
+        }
+        MuzzleOrigin.Socket preview(MuzzleOrigin.Socket live){
+            float t=(float)(System.nanoTime()-start)/DURATION;
+            if(t>=1)return live;
+            float k=1-t*t*(3-2*t);
+            var result=new MuzzleOrigin.Socket(live.gun(),live.off(),live.right()+k*right,live.up()+k*up,live.forward()+k*forward);
+            return result.valid()?result:live;
+        }
+    }
     private static final Sent[] sent=new Sent[2];
     static void clear(){java.util.Arrays.fill(sent,null);}
     static MuzzleOrigin.Socket latest(LocalPlayer player,ItemStack held,boolean off){
         var last=sent[off?1:0];
-        if(last==null||last.player!=player||last.held!=held||last.slot!=player.getInventory().selected
-                ||last.view!=Minecraft.getInstance().options.getCameraType()
-                ||player.tickCount<last.tick||player.tickCount-last.tick>5||!last.socket.valid()
-                ||!last.socket.gun().equals(GunData.from(held).getUuid()))return null;
+        if(last==null||!last.socket.valid()||!last.matches(player,GunData.from(held).getUuid()))return null;
         return last.socket;
+    }
+    // A reload moves the rendered barrel away from the line of fire. Keep only its last
+    // ready local origin, never the camera rotation, world hit point or network sample.
+    static MuzzleOrigin.Socket preview(LocalPlayer player,ItemStack held,boolean off){
+        var last=sent[off?1:0];
+        if(last==null)return null;
+        var gun=GunData.from(held);
+        if(gun.reloading())return last.resume(player,gun.getUuid())?last.ready:null;
+        if(!last.matches(player,gun.getUuid()))return null;
+        // One bad bone sample is not a command to aim from the eye. Never send this fallback.
+        if(player.tickCount-last.readyTick>2)return null;
+        return last.release==null?last.ready:last.release.preview(last.ready);
     }
     public static void capture(PoseStack pose,ItemDisplayContext view,ItemStack stack,GeoGunModel model,
                                Matrix4f resolved,float partial){
@@ -51,7 +91,7 @@ public final class ModelSocket {
         int index=off?1:0;
         var held=off?p.getOffhandItem():p.getMainHandItem();
         var last=sent[index];
-        if(last!=null&&last.player==p&&last.tick==p.tickCount||!ItemStack.isSameItem(stack,held))return;
+        if(!ItemStack.isSameItem(stack,held))return;
         var id=GunData.from(held).getUuid();
         if(id==null||stack!=held&&!id.equals(GunData.from(stack).getUuid()))return;
         var bone=resolved!=null?resolved:model.getGlobalTransform("muzzle_pos");
@@ -65,7 +105,19 @@ public final class ModelSocket {
         var socket=new MuzzleOrigin.Socket(id,off,(float)delta.dot(right),
                 (float)delta.dot(right.cross(forward).normalize()),(float)delta.dot(forward));
         if(!socket.valid())socket=new MuzzleOrigin.Socket(id,off,0,0,0);
-        sent[index]=new Sent(p,held,p.getInventory().selected,p.tickCount,mc.options.getCameraType(),socket);
-        PacketDistributor.sendToServer(socket);
+        boolean same=last!=null&&last.matches(p,id);
+        boolean loading=GunData.from(held).reloading();
+        boolean available=!loading&&socket.valid();
+        boolean continuous=same||last!=null&&(loading||last.waitingForReady)&&last.resume(p,id);
+        var ready=available?socket:continuous?last.ready:null;
+        int readyTick=available?p.tickCount:continuous?last.readyTick:-1;
+        boolean pending=continuous&&last.waitingForReady&&last.ready!=null;
+        Release release=same&&!loading?last.release:null;
+        if(available&&pending)release=Release.from(last.ready,socket);
+        if(release!=null&&System.nanoTime()-release.start>=Release.DURATION)release=null;
+        sent[index]=new Sent(p,p.getInventory().selected,p.tickCount,mc.options.getCameraType(),socket,ready,readyTick,
+                loading||pending&&!available&&p.tickCount-readyTick<=2,release);
+        // Render samples are per frame. Only the periodic network update is tick limited.
+        if(!same||last.tick!=p.tickCount)PacketDistributor.sendToServer(socket);
     }
 }

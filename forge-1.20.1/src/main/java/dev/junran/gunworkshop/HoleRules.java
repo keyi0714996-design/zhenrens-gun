@@ -20,6 +20,8 @@ import java.util.*;
 
 public final class HoleRules {
     public static final String MARK="JunranBlockImpact",VEHICLE="@vehicle",TURRET="@turret",KEEP="@keep";
+    public static final String BOUNCE="@bounce",PASS="@pass",BODIES="@bodies",DECALS="@decals";
+    public static boolean enabled(CompoundTag rules,String key){return rules.contains(key)?rules.getInt(key)==1:BOUNCE.equals(key)||PASS.equals(key)||BODIES.equals(key);}
     public static final class World extends SavedData{
         final CompoundTag values;World(){this(new CompoundTag());}World(CompoundTag n){values=n;}
         public CompoundTag save(CompoundTag n){n.put("Rules",values.copy());return n;}
@@ -43,9 +45,32 @@ public final class HoleRules {
         if(shot.shooter instanceof ServerPlayer p)mark.putUUID("Player",p.getUUID());
         entity.getPersistentData().put(MARK,mark);
     }
-    private static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> TURRETS=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE,new ResourceLocation("junran_gun_workshop:turrets"));
-    static String mount(VehicleEntity v){return v instanceof ArtilleryEntity||v.getType().is(TURRETS)?TURRET:VEHICLE;}
-    static double scale(CompoundTag values,String mount,String gun,String ammo,boolean ordinary){
+    private static final class MountTags {
+        static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> TURRETS=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE,new ResourceLocation("junran_gun_workshop:turrets"));
+    }
+    static String mount(VehicleEntity v){return v instanceof ArtilleryEntity||v.getType().is(MountTags.TURRETS)?TURRET:VEHICLE;}
+    public static int setting(CompoundTag values,ImpactProfile.Field field,String key){
+        if(key.isEmpty())return -1;
+        int v=values.getInt(field.prefix+key);
+        return field.valid(v)?v:-1;
+    }
+    public static int resolve(CompoundTag values,ImpactProfile.Field field,String gun,String ammo,ImpactProfile defaults,double scale){
+        int v=setting(values,field,ammo);
+        if(v<0)v=setting(values,field,gun);
+        if(v>0)return v;
+        // Legacy depth presets only scale inherited penetration, never radius or range.
+        return field.clamp(field.get(defaults)*switch(field){
+            case PENETRATION->scale;case DESTRUCTION,RANGE->1.;
+        });
+    }
+    public static ImpactProfile profile(CompoundTag values,String gun,String ammo,double scale,double damage,double speed){
+        var base=ImpactProfile.preset(gun,ammo);
+        if(base==null)base=ImpactProfile.automatic(damage,speed);
+        return new ImpactProfile(resolve(values,ImpactProfile.Field.PENETRATION,gun,ammo,base,scale),
+                resolve(values,ImpactProfile.Field.DESTRUCTION,gun,ammo,base,scale),
+                resolve(values,ImpactProfile.Field.RANGE,gun,ammo,base,scale));
+    }
+    public static double scale(CompoundTag values,String mount,String gun,String ammo,boolean ordinary){
         if(!mount.isEmpty()&&values.getInt(mount)!=1)return 0;
         int tier=values.contains(ammo)&&!ammo.isEmpty()?values.getInt(ammo):values.contains(gun)&&!gun.isEmpty()?values.getInt(gun):-1;
         // A nonstandard entity can still belong to a registered Workshop/SBW item.
@@ -59,22 +84,28 @@ public final class HoleRules {
         static final Type<Edit> ID=new Type<>(Edit.class,new ResourceLocation("junran_gun_workshop:impact_edit"));public Type<Edit> type(){return ID;}}
     public record State(CompoundTag values,boolean edit) implements CustomPacketPayload{
         static final Type<State> ID=new Type<>(State.class,new ResourceLocation("junran_gun_workshop:impact_state"));public Type<State> type(){return ID;}}
-    private static void sync(ServerPlayer p){PacketDistributor.sendToPlayer(p,new State(world(p.serverLevel()).values.copy(),BlockHoles.editable(p)));}
+    static void sync(ServerPlayer p){PacketDistributor.sendToPlayer(p,new State(world(p.serverLevel()).values.copy(),BlockHoles.editable(p)));}
     private static GunItem sourceItem(String key){
         var id=ResourceLocation.tryParse(key);
         return id!=null&&BuiltInRegistries.ITEM.getOptional(id).orElse(null) instanceof GunItem item?item:null;
     }
     private static boolean valid(String k,int v){
-        if(k.equals(VEHICLE)||k.equals(TURRET)||k.equals(KEEP))return v==0||v==1;
-        if(v< -1||v>3)return false;int at=k.indexOf('#');
+        if(k.equals(VEHICLE)||k.equals(TURRET)||k.equals(DECALS)||k.equals(KEEP)||k.equals(BOUNCE)||k.equals(PASS)||k.equals(BODIES))return v==0||v==1;
+        boolean field=false;
+        for(var f:ImpactProfile.Field.values())if(k.startsWith(f.prefix)){
+            if(v!=-1&&!f.valid(v))return false;
+            k=k.substring(f.prefix.length());field=true;break;
+        }
+        if(k.isEmpty()||(!field&&(v< -1||v>3)))return false;
+        int at=k.indexOf('#');
         var item=sourceItem(at<0?k:k.substring(0,at));if(item==null)return false;if(at<0)return true;
         var id=BuiltInRegistries.ITEM.getKey(item).toString();
         var ammo=GunData.from(item.getDefaultInstance()).get(GunProp.AMMO_CONSUMER);for(int i=0;i<ammo.size();i++)if(key(id,ammo.get(i),i).equals(k))return true;return false;
     }
-    static void register(IEventBus b){dev.junran.forge.RegisterPayloadHandlersEvent.setup((RegisterPayloadHandlersEvent e)->{var r=e.registrar("1");
-        r.playToServer(Edit.ID,StreamCodec.<Edit>of((o,m)->{o.writeUtf(m.key,512);o.writeByte(m.value);},i->new Edit(i.readUtf(512),i.readByte())),(m,c)->{
+    static void register(IEventBus b){dev.junran.forge.RegisterPayloadHandlersEvent.setup((RegisterPayloadHandlersEvent e)->{var r=e.registrar("2");
+        r.playToServer(Edit.ID,StreamCodec.<Edit>of((o,m)->{o.writeUtf(m.key,512);o.writeVarInt(m.value);},i->new Edit(i.readUtf(512),i.readVarInt())),(m,c)->{
             if(!(c.player() instanceof ServerPlayer p))return;
-            if(!m.key.isEmpty()&&BlockHoles.ready()&&BlockHoles.editable(p)&&valid(m.key,m.value)){var w=world(p.serverLevel());
+            if(!m.key.isEmpty()&&BlockHoles.editable(p)&&valid(m.key,m.value)){var w=world(p.serverLevel());
                 if(m.value<0)w.values.remove(m.key);else w.values.putInt(m.key,m.value);w.setDirty();p.server.getPlayerList().getPlayers().forEach(HoleRules::sync);
             }else sync(p);});
         r.playToClient(State.ID,StreamCodec.<State>of((o,m)->{o.writeNbt(m.values);o.writeBoolean(m.edit);},i->new State(Objects.requireNonNull(i.readNbt()),i.readBoolean())),(m,c)->{

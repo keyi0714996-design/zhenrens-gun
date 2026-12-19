@@ -1,5 +1,9 @@
 package dev.junran.gunworkshop.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import dev.junran.projectiles.client.ParkourBridge;
+import org.joml.Quaternionf;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.junran.projectiles.client.HeldWeaponRig;
@@ -14,6 +18,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value=PlayerRenderer.class,remap=false)
 abstract class WorkshopPlayerRendererMixin {
+    // ParCool can cancel setupRotations at HEAD. Measure the complete root turn
+    // around that call, including its entry/exit blend, independently of the camera.
+    @WrapMethod(method="setupRotations(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V")
+    private void workshop$parkourRoot(AbstractClientPlayer player,PoseStack pose,float age,float yaw,float partial,Operation<Void> rotate){
+        boolean adjust=ParkourBridge.slideRig(player)||ParkourBridge.climbHand(player)!=null;
+        Quaternionf before=adjust?pose.last().pose().getUnnormalizedRotation(new Quaternionf()).normalize():null;
+        rotate.call(player,pose,age,yaw,partial);
+        if(!adjust)return;
+        var correction=pose.last().pose().getUnnormalizedRotation(new Quaternionf()).normalize().conjugate()
+                .mul(before).rotateY((180f-yaw)*Mth.DEG_TO_RAD).normalize();
+        // LivingEntityRenderer flips X and Y between setupRotations and the model.
+        ParkourBridge.rootCorrection(player,new Quaternionf(-correction.x,-correction.y,correction.z,correction.w));
+    }
     // Dry swimming toggles a full (-1, .3) translation on a single tick, even
     // though its rotation takes several ticks. Keep the feet on one continuous arc.
     @Inject(method="setupRotations(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V",at=@At("RETURN"))
@@ -36,7 +53,7 @@ abstract class WorkshopPlayerRendererMixin {
             return;
         }
         // ParCool is already steering the whole model relative to the wall.
-        if(dev.junran.projectiles.client.ParkourBridge.climbHand(player)!=null)return;
+        if(ParkourBridge.climbHand(player)!=null||ParkourBridge.slideRig(player))return;
         var profile=WorkshopPoses.profile(player.getMainHandItem());
         if(!dev.junran.projectiles.client.CommonGunPose.canTurn(player))return;
         if(profile==null || profile.heldRig()==null || dev.junran.projectiles.client.ShieldCarry.pairedShieldHand(player)!=null){

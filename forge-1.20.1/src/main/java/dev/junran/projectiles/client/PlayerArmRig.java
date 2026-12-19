@@ -12,7 +12,10 @@ import org.joml.Vector3f;
 
 /** Split the original arm UV at the elbow. The four strips use the player's actual skin and sleeve settings. */
 public final class PlayerArmRig {
-    public interface Holder { PlayerArmRig workshop$arms(); }
+    public interface Holder {
+        PlayerArmRig workshop$arms();
+        void workshop$resetPose();
+    }
     public record Joint(Vector3f shoulder,Vector3f elbow,Vector3f palm) {}
     // Model parts are shared by every player with this skin type. Only detached
     // actor-local coordinates may cross render calls.
@@ -167,7 +170,20 @@ public final class PlayerArmRig {
         left.previousArm=right.previousArm=null;
         left.prone=right.prone=0;
         gripping=requested;
-        curve=false;
+        curve=requested && net.minecraftforge.fml.ModList.get().isLoaded("bendylib");
+        if(!curve || curvedParts!=null)return;
+        left.curved=new BendyGunArm(true,slim);
+        right.curved=new BendyGunArm(false,slim);
+        var parts=new ArrayList<ModelPart>();
+        for(var part:body) {
+            if(part==left.upper)parts.add(left.curved.skin());
+            else if(part==right.upper)parts.add(right.curved.skin());
+            else if(part==left.upperSleeve)parts.add(left.curved.sleeve());
+            else if(part==right.upperSleeve)parts.add(right.curved.sleeve());
+            else if(part!=left.lower && part!=right.lower && part!=left.lowerSleeve && part!=right.lowerSleeve)parts.add(part);
+        }
+        curvedParts=List.copyOf(parts);
+        curvedLeft=oneCurve(leftOnly,left);curvedRight=oneCurve(rightOnly,right);
     }
     private static List<ModelPart> oneCurve(List<ModelPart> source,Limb limb){
         var out=new ArrayList<ModelPart>();

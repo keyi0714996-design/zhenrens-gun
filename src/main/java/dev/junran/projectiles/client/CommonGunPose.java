@@ -164,6 +164,29 @@ public final class CommonGunPose {
         return !actor.isPassenger()&&!actor.isSleeping()&&!actor.isSwimming()&&!actor.isFallFlying()
                 &&!actor.isAutoSpinAttack()&&actor.isAlive();
     }
+    // Match the front camera only after the grip and shoulder solvers have consumed
+    // the original head pose. Never rotate the simulation, weapon or other players.
+    public static void faceFrontCamera(LivingEntity actor,PlayerModel<?> model,float partial) {
+        var mc=net.minecraft.client.Minecraft.getInstance();
+        if(actor!=mc.player || actor!=mc.getCameraEntity() || mc.screen!=null ||
+                mc.options.getCameraType()!=net.minecraft.client.CameraType.THIRD_PERSON_FRONT ||
+                !canTurn(actor) || actor.getSwimAmount(partial)>0 || actor.isVisuallySwimming() ||
+                ParkourBridge.active(actor))return;
+        var profile=WorkshopPoses.profile(actor.getMainHandItem());
+        float root=profile!=null && profile.heldRig()!=null && ShieldCarry.pairedShieldHand(actor)==null
+                ?HeldWeaponRig.bodyYaw(actor,partial)
+                :Mth.rotLerp(partial,actor.yBodyRotO,actor.yBodyRot)+aimTurn(actor,partial);
+        float facing=mc.gameRenderer.getMainCamera().getYRot()-180f;
+        float target=Mth.wrapDegrees(facing-root)*Mth.DEG_TO_RAD;
+        var head=model.head;
+        var rot=new Quaternionf().rotationZYX(head.zRot,head.yRot,head.xRot);
+        var forward=new Vector3f(0,0,-1).rotate(rot);
+        if(forward.x*forward.x+forward.z*forward.z<1e-5f)return;
+        float current=(float)Math.atan2(-forward.x,-forward.z);
+        var angles=GripContact.eulerZYX(new Quaternionf().rotationY(target-current).mul(rot));
+        head.setRotation(angles.x,angles.y,angles.z);
+        model.hat.copyFrom(head);
+    }
     public static float aimTurn(LivingEntity actor,float partial){
         if(!canTurn(actor))return 0;
         float look=Mth.wrapDegrees(Mth.rotLerp(partial,actor.yHeadRotO,actor.yHeadRot)

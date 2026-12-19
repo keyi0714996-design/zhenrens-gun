@@ -45,9 +45,12 @@ public final class ImportedBullet extends ProjectileEntity {
         super.setUnderwaterMotionScale(1);
     }
     @Override protected void defineSynchedData() {
-
+        // The compile-only SBW JAR exposes its implementation under the Forge SRG name.
+        super.m_8097_();
         entityData.define(DRAG,.01f);entityData.define(DROP,0f);entityData.define(LIFE,200);entityData.define(TRACER,-1);
     }
+    public boolean workshopLaser(){return laser!=null;}
+    public boolean workshopKinetic(){return laser==null&&guidance==null&&guideTarget==null&&cluster==0&&fuseTicks==0&&igniteTicks==0;}
     public int tracerColor() { return entityData.get(TRACER); }
     public void configure(ShootParameters shot) {
         ProjectileProfile profile = PackBridge.flight(shot.data.stack);

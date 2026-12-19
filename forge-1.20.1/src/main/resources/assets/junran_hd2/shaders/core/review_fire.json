@@ -1,4 +1,5 @@
 {
+  "blend":{"func":"add","srcrgb":"1","dstrgb":"1-srccolor","srcalpha":"0","dstalpha":"1"},
   "vertex":"junran_hd2:review_fire","fragment":"junran_hd2:review_fire",
   "samplers":[{"name":"Sampler0"},{"name":"Sampler1"},{"name":"Sampler2"},{"name":"TerrainDepth"}],
   "uniforms":[

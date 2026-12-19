@@ -44,11 +44,6 @@ final class ParkourRoll {
         arms.faceGrip(isLeft,new Vector3f(isLeft?-1:1,0,0),PlayerArmRig.Wrist.GRIP);
         arms.pose(isLeft,shoulder,hand,pole,isLeft?m.leftArm:m.rightArm,isLeft?m.leftSleeve:m.rightSleeve,1.1f);
     }
-    // Keep the optional API out of the ordinary player renderer's linkage.
-    static final class SkinRoot {
-        static Quaternionf inverse(LivingEntity actor){return new Quaternionf();
-        }
-    }
     private static void relocate(CommonGunPose.Frame frame,Vector3f target,Quaternionf rotation){
         frame.gun().set(new Matrix4f().translation(new Vector3f(target).div(16)).rotate(rotation)
                 .translate(new Vector3f(frame.grip()).div(-16)).mul(frame.gun()));
@@ -59,7 +54,7 @@ final class ParkourRoll {
         if(f==null||f.gunHand()!=ParkourBridge.slideHand(actor)||!f.gun().isFinite())return false;
         var main=ShieldCarry.arm(actor,f.gunHand());
         boolean l=main==HumanoidArm.LEFT;
-        var inverse=SkinRoot.inverse(actor);
+        var inverse=ParkourBridge.takeRootCorrection(actor);
         if(!inverse.isFinite())return false;
         var base=l?left:right;
         var other=l?right:left;

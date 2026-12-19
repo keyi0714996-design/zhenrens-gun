@@ -1,6 +1,5 @@
 package dev.junran.gunworkshop.client;
 
-import dev.junran.gunworkshop.BlockHoles;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.neoforged.fml.ModList;
@@ -8,7 +7,6 @@ import net.neoforged.fml.ModList;
 /** Shared by the YACL page, the native settings browser and the fallback screen. */
 enum LinkProvider {
     SBW("superbwarfare","SBW"),
-    HOLES("visceral_block_holes","BLOCK-HOLES"),
     PHOTON("photon","Photon 2"),
     PARCOOL("parcool","ParCool");
 
@@ -21,7 +19,6 @@ enum LinkProvider {
     boolean available(){
         return installed() && switch(this){
             case SBW -> true;
-            case HOLES -> BlockHoles.ready();
             case PHOTON -> ModList.get().isLoaded("ldlib2");
             case PARCOOL -> version().startsWith("4.");
         };
@@ -37,7 +34,7 @@ enum LinkProvider {
     }
     static boolean impactReady(){
         int f=holeFlags();
-        return HOLES.available() && (f&8)!=0 && (f&3)==2;
+        return (f&8)!=0 && (f&3)==2;
     }
     static boolean canEditImpact(){return impactReady() && (holeFlags()&16)!=0;}
 }

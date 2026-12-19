@@ -159,14 +159,11 @@ public final class WorkshopControls {
                 worldButtons.put(rule,button);
             }
             PacketDistributor.sendToServer(new MuzzleOrigin.Request(0));
-            holes=addRenderableWidget(Button.builder(Component.empty(),b->{
-                if(!LinkProvider.canEditImpact())return;
-                int flags=LinkProvider.holeFlags();
-                PacketDistributor.sendToServer(new dev.junran.gunworkshop.BlockHoles.Request((flags&4)==0?1:0));
-            }).bounds(width/2-125,top+161,250,20).build());
+            holes=addRenderableWidget(Button.builder(Component.empty(),b->minecraft.setScreen(new ImpactSettings(this)))
+                    .bounds(width/2-125,top+161,250,20).build());
             addRenderableWidget(Button.builder(Component.translatable("junran.link.title"),b->minecraft.setScreen(new LinkOptions(this))).bounds(width/2-125,top+184,250,20).build());
             refreshHoles();
-            if(LinkProvider.HOLES.available())PacketDistributor.sendToServer(new dev.junran.gunworkshop.BlockHoles.Request(-1));
+            PacketDistributor.sendToServer(new dev.junran.gunworkshop.BlockHoles.Request(-1));
             addRenderableWidget(Button.builder(Component.translatable("gui.done"),b->onClose()).bounds(width/2-50,top+207,100,20).build());
             tick();
         }
@@ -193,10 +190,9 @@ public final class WorkshopControls {
         }
         private void refreshHoles(){
             int f=LinkProvider.holeFlags();
-            String state=!LinkProvider.HOLES.installed()?"absent":!LinkProvider.HOLES.available()?"unsupported":
-                    (f&8)==0?"waiting":(f&3)==0?"absent":(f&3)==1?"unsupported":(f&4)!=0?"on":"off";
+            String state=(f&8)==0?"waiting":(f&4)!=0?"on":"off";
             holes.setMessage(Component.translatable(CFG+"holes."+state));
-            holes.active=LinkProvider.canEditImpact();
+            holes.active=LinkProvider.impactReady();
             var tip=Component.translatable(CFG+"holes.help");
             if((f&3)==2 && (f&16)==0)tip.append("\n").append(Component.translatable(CFG+"holes.locked"));
             if(!tip.equals(holeTip)){holeTip=tip;holes.setTooltip(net.minecraft.client.gui.components.Tooltip.create(tip));}

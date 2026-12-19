@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="junran_gun_workshop"
-version="0.4.276"
+version="0.4.283"
 displayName="zhenren's gun"
 description="真人的枪械工坊。提供卓越维修枪改装、武器反馈，以及卓越枪包的实体矛、烟幕与涂装支持。"
 
@@ -49,14 +49,6 @@ side="BOTH"
 
 [[mixins]]
 config="junran_gun_workshop.mixins.json"
-
-[[dependencies.junran_gun_workshop]]
-modId="visceral_block_holes"
-type="optional"
-versionRange="[0,)"
-ordering="AFTER"
-side="BOTH"
-reason="Optional integration with b121918's TaCZ Ballistic (BLOCK-HOLES). The 1.1.0-beta.7 adapter connects Superb Warfare impacts to the external mod."
 
 [[dependencies.junran_gun_workshop]]
 modId="yet_another_config_lib_v3"

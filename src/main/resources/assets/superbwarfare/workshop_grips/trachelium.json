@@ -1,9 +1,3 @@
 {
-  "main": "woba4",
-  "support": "woba4",
-  "poseTemplate": "pistol",
-  "length": 8.6,
-  "sizeBone": "hou",
-  "hinge": "qian",
-  "rounds": ["ammo1","ammo2","ammo3","ammo4","ammo5","ammo6"]
+  "stock": "root"
 }

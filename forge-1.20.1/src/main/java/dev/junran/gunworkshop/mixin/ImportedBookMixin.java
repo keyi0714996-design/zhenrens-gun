@@ -6,6 +6,8 @@ import com.atsuishio.superbwarfare.world.phys.EntityResult;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.junran.gunworkshop.CrematorJet;
+import dev.junran.gunworkshop.ImpactBodies;
+import net.minecraft.world.entity.LivingEntity;
 import dev.junran.gunworkshop.bridge.ImportedBooks;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -22,6 +24,30 @@ abstract class ImportedBookMixin {
     @Unique private boolean workshop$continueBook;
     @Unique private boolean workshop$passedEntity;
 
+    @Unique private LivingEntity workshop$contactTarget;
+    @Unique private int workshop$armor;
+    @Unique private boolean workshop$damaged;
+    @Unique private java.util.Set<java.util.UUID> workshop$passed;
+
+    // SBW can split one strike into armor-bypassing and ordinary damage. Count a single exit,
+    // using armor before equipment wear and only if at least one damage call was accepted.
+    @Inject(method="performOnHit",at=@At("HEAD"),require=1)
+    private void workshop$beforeDamage(Entity target,float amount,boolean head,double knockback,CallbackInfo ci){
+        workshop$contactTarget=target instanceof LivingEntity living?living:null;
+        workshop$armor=workshop$contactTarget==null?0:workshop$contactTarget.getArmorValue();
+        workshop$damaged=false;
+    }
+    @ModifyExpressionValue(method="performDamage",at=@At(value="INVOKE",target="Lcom/atsuishio/superbwarfare/tools/DamageHandlerKt;forceHurt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;F)Z"),require=2)
+    private boolean workshop$accepted(boolean accepted){
+        workshop$damaged|=accepted;
+        return accepted;
+    }
+    // A high bypass rate may keep SBW's precomputed list running after the bullet was discarded.
+    @Inject(method="tryHealAlly",at=@At("HEAD"),cancellable=true,require=1)
+    private void workshop$stopRemoved(EntityResult hit,CallbackInfoReturnable<Boolean> ci){
+        if(((ProjectileEntity)(Object)this).isRemoved())ci.setReturnValue(true);
+    }
+
     @Unique private CompoundTag workshop$book(){
         var entity=(ProjectileEntity)(Object)this;
         if(entity.level().isClientSide)return null;
@@ -31,6 +57,7 @@ abstract class ImportedBookMixin {
 
     @Inject(method="getHitResult",at=@At("HEAD"),cancellable=true)
     private void workshop$alreadyVisited(Entity target,Vec3 from,Vec3 to,CallbackInfoReturnable<EntityResult> ci){
+        if(workshop$passed!=null&&workshop$passed.contains(target.getUUID())){ci.setReturnValue(null);return;}
         var book=workshop$book();
         if(book!=null && book.contains("Visited") && book.getCompound("Visited").contains(target.getStringUUID()))
             ci.setReturnValue(null);
@@ -39,18 +66,30 @@ abstract class ImportedBookMixin {
     @Inject(method="afterHitEntity",at=@At("HEAD"),cancellable=true)
     private void workshop$contact(EntityHitResult hit,CallbackInfo ci){
         var book=workshop$book();
-        if(book==null)return;
         var target=hit.getEntity();
-        int ticks=book.getInt("FireTicks");
-        if(ticks>0&&!target.fireImmune())target.setRemainingFireTicks(Math.max(ticks,target.getRemainingFireTicks()));
-        workshop$blast(book,hit);
-        if(!book.contains("Remaining"))return;
-        int left=book.getInt("Remaining")-1;
-        book.putInt("Remaining",left);
-        if(left<=0)return;
-        var visited=book.getCompound("Visited");
-        visited.putBoolean(target.getStringUUID(),true);
-        book.put("Visited",visited);
+        if(book!=null){
+            int ticks=book.getInt("FireTicks");
+            if(ticks>0&&!target.fireImmune())target.setRemainingFireTicks(Math.max(ticks,target.getRemainingFireTicks()));
+            workshop$blast(book,hit);
+        }
+        var contact=workshop$contactTarget;
+        workshop$contactTarget=null;
+        var result=contact!=null&&contact==target?ImpactBodies.hit((ProjectileEntity)(Object)this,contact,
+                hit.getLocation(),workshop$armor,workshop$damaged):ImpactBodies.Result.NATIVE;
+        if(result==ImpactBodies.Result.STOP)return;
+        if(result==ImpactBodies.Result.PASS){
+            if(workshop$passed==null)workshop$passed=new java.util.HashSet<>();
+            workshop$passed.add(target.getUUID());
+        }else{
+            // Inactive rule or non-kinetic payload: preserve the pack's original counter.
+            if(book==null||!book.contains("Remaining"))return;
+            int left=book.getInt("Remaining")-1;
+            book.putInt("Remaining",left);
+            if(left<=0)return;
+            var visited=book.getCompound("Visited");
+            visited.putBoolean(target.getStringUUID(),true);
+            book.put("Visited",visited);
+        }
         workshop$continueBook=true;
         workshop$passedEntity=true;
         ci.cancel();

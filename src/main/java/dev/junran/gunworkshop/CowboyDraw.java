@@ -35,8 +35,7 @@ public final class CowboyDraw {
         var current=dispatched.get();return current!=null && current.player==p && current.gun==gun;
     }
     private static void dispatch(ServerPlayer p,GunData gun){
-        double rate=MuzzleOrigin.Rule.HIP_SPREAD.enabled(p.level())?1:gun.zoomSpreadRateFor(true,p);
-        dispatch(p,gun,gun.get(GunProp.SPREAD)*rate,false);
+        dispatch(p,gun,GunHandling.mechanicalSpread(gun),false);
     }
     static void dispatch(ServerPlayer p,GunData gun,double spread,boolean aim){
         if(RevolverCylinder.tryEmpty(p,gun))return;

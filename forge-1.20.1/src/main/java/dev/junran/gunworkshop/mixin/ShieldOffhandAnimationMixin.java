@@ -38,6 +38,6 @@ abstract class ShieldOffhandAnimationMixin {
     private static void workshop$animatePairedPistol(IFPAnimationInstance state,InteractionHand hand,CallbackInfoReturnable<Boolean> cir){
         if(hand!=InteractionHand.OFF_HAND || state==null)return;
         var p=Minecraft.getInstance().player;
-        if(p!=null && (BallisticShields.reversePair(p) || dev.junran.gunworkshop.DualPistols.paired(p)) && state.currentItem()!=null && ItemStack.isSameItem(p.getOffhandItem(),state.currentItem()))cir.setReturnValue(true);
+        if(p!=null && (GunHandling.soloOffhand(p) || BallisticShields.reversePair(p) || dev.junran.gunworkshop.DualPistols.paired(p)) && state.currentItem()!=null && ItemStack.isSameItem(p.getOffhandItem(),state.currentItem()))cir.setReturnValue(true);
     }
 }

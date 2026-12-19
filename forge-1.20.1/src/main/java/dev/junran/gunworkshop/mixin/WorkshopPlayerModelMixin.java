@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(value=PlayerModel.class,remap=false)
+@Mixin(value=PlayerModel.class,remap=false,priority=950)
 abstract class WorkshopPlayerModelMixin implements PlayerArmRig.Holder {
     @Shadow @Final private boolean f_103380_;
     @Shadow protected abstract Iterable<ModelPart> m_5608_();
@@ -47,8 +47,7 @@ abstract class WorkshopPlayerModelMixin implements PlayerArmRig.Holder {
     @Unique private ModelPart workshop$support;
     @Unique private PartPose workshop$prior;
     @Unique private float workshop$priorScale;
-    @Inject(method="setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V",at=@At("HEAD"))
-    private void workshop$reset(LivingEntity actor,float walk,float stride,float age,float yaw,float pitch,CallbackInfo ci) {
+    @Override public void workshop$resetPose() {
         TacticalBody.reset((PlayerModel<?>)(Object)this);
         if(workshop$useSegments||workshop$plainTactical) {
             var model=(PlayerModel<?>)(Object)this;
@@ -139,7 +138,9 @@ abstract class WorkshopPlayerModelMixin implements PlayerArmRig.Holder {
             workshop$plainLeft=model.leftArm.storePose();workshop$plainRight=model.rightArm.storePose();
             workshop$plainTactical=true;
             workshop$segments.useCurvedArms(true);
-            workshop$useSegments=CommonGunPose.pose(actor,model,workshop$segments,Mth.clamp(age-actor.tickCount,0,1),age);
+            float part=Mth.clamp(age-actor.tickCount,0,1);
+            workshop$useSegments=CommonGunPose.pose(actor,model,workshop$segments,part,age);
+            if(!slide)CommonGunPose.faceFrontCamera(actor,model,part);
             if(slide&&!workshop$useSegments)dev.junran.projectiles.client.ParkourBridge.carryArm(actor,model,age-actor.tickCount);
             return;
         }
@@ -191,7 +192,7 @@ abstract class WorkshopPlayerModelMixin implements PlayerArmRig.Holder {
             model.hat.copyFrom(model.head);
         } else {
             float part=Mth.clamp(age-actor.tickCount,0,1);
-            model.head.yRot-=CommonGunPose.aimTurn(actor,part)*Mth.DEG_TO_RAD;
+            model.head.yRot=CommonGunPose.shoulderYaw(actor,part,model.head.yRot);
             model.hat.copyFrom(model.head);
         }
         var rig=pose.profile().heldRig();
@@ -282,6 +283,7 @@ abstract class WorkshopPlayerModelMixin implements PlayerArmRig.Holder {
         model.leftSleeve.copyFrom(model.leftArm);
         model.rightSleeve.copyFrom(model.rightArm);
         TacticalBody.authored(actor,model,workshop$arms(),bodyMotion,subTick);
+        CommonGunPose.faceFrontCamera(actor,model,subTick);
     }
     @Unique private static void workshop$restore(ModelPart part,PartPose saved) {
         part.setPos(saved.x,saved.y,saved.z);part.setRotation(saved.xRot,saved.yRot,saved.zRot);

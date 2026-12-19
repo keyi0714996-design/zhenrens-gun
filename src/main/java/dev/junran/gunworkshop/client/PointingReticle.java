@@ -44,6 +44,44 @@ public final class PointingReticle extends SimpleJsonResourceReloadListener {
     private static Offset offset=Offset.ZERO;
     private static final Matrix4f worldToClip=new Matrix4f();
     private static boolean projected;
+    // Normalised screen coordinates; never manufacture a centre sample on a missing render pass.
+    private record RingPoint(UUID gun,int slot,int tick,net.minecraft.client.CameraType view,long time,
+                             boolean contact,boolean loading,double aimX,double aimY,double x,double y) {
+        // Keep the shot axis live. Only the small contact displacement caused by the animated
+        // barrel is noisy against a near wall. During a reload the camera clip also moves.
+        static RingPoint track(RingPoint prev,UUID gun,int slot,int tick,net.minecraft.client.CameraType view,
+                               boolean contact,boolean loading,double aimX,double aimY,double x,double y){
+            long now=System.nanoTime();
+            boolean reload=loading&&prev!=null&&prev.loading;
+            if(view.isFirstPerson()&&prev!=null&&prev.contact==contact&&(contact||loading)
+                    &&prev.matches(gun,slot,tick,view,reload?20:2)
+                    &&now-prev.time<(reload?1_000_000_000L:100_000_000L)){
+                double dx=x-prev.x-(reload?0:aimX-prev.aimX);
+                double dy=y-prev.y-(reload?0:aimY-prev.aimY);
+                // Do not drag the ring across a change of target, wall edge or sight.
+                double limit=reload?.12:.05;
+                if(dx*dx+dy*dy<limit*limit){
+                    double step=-Math.expm1(-(now-prev.time)/(reload?45_000_000.:29_000_000.));
+                    // After a stalled frame the reload camera may skip a whole keyframe.
+                    // Bound that visual step only while the gun is still reloading.
+                    if(reload){
+                        double span=Math.hypot(dx*16/9,dy);
+                        if(span*step>.012)step=.012/span;
+                    }
+                    x-=(1-step)*dx;
+                    y-=(1-step)*dy;
+                }
+            }
+            return new RingPoint(gun,slot,tick,view,now,contact,loading,aimX,aimY,x,y);
+        }
+        boolean usable(UUID key,int heldSlot,int now,net.minecraft.client.CameraType camera){
+            return matches(key,heldSlot,now,camera,2);
+        }
+        boolean matches(UUID key,int heldSlot,int now,net.minecraft.client.CameraType camera,int age){
+            return slot==heldSlot&&view==camera&&tick<=now&&now-tick<=age&&Objects.equals(gun,key);
+        }
+    }
+    private static final RingPoint[] rings=new RingPoint[2];
     private static Layer breath;
     private static LocalPlayer owner;
     private static UUID id;
@@ -91,7 +129,7 @@ public final class PointingReticle extends SimpleJsonResourceReloadListener {
     }
     private static void clear(){
         last=0;world=null;owner=null;id=null;active=null;offset=Offset.ZERO;pairedTick=-1;
-        ModelSocket.clear();
+        projected=false;Arrays.fill(rings,null);ModelSocket.clear();
     }
     private static Stance stance(LocalPlayer p){
         return WorkshopProne.prone(p)?Stance.PRONE:p.isCrouching()?Stance.CROUCH:Stance.STAND;
@@ -125,9 +163,9 @@ public final class PointingReticle extends SimpleJsonResourceReloadListener {
         var key=GunData.from(stack).getUuid();
         var template=profile(stack);
         if(owner==p&&world==p.level()&&slot==p.getInventory().selected&&active==template&&activeMode==mode
-                &&Objects.equals(id,key)&&(mode!=ReturnMode.HOLD||activeDirectional==directional))return;
+                &&Objects.equals(id,key)&&activeDirectional==directional)return;
         owner=p;world=p.level();slot=p.getInventory().selected;active=template;id=key;activeMode=mode;
-        activeDirectional=directional;last=0;pairedTick=-1;
+        activeDirectional=directional;last=0;pairedTick=-1;Arrays.fill(rings,null);
         motion.reset(p.onGround(),Math.clamp(p.xxa,-1,1),lean);
         offset=Offset.ZERO;
     }
@@ -145,9 +183,10 @@ public final class PointingReticle extends SimpleJsonResourceReloadListener {
         return new Offset(camera.x()/DEGREES_PER_TURN,camera.y()/DEGREES_PER_TURN);
     }
     private static void frame(ViewportEvent.ComputeCameraAngles event){
-        projected=false;
         var mc=Minecraft.getInstance();var p=mc.player;
-        if(!allowed(mc,p)||event.getCamera()!=mc.gameRenderer.getMainCamera()){clear();return;}
+        if(event.getCamera()!=mc.gameRenderer.getMainCamera()||CrematorPlume.shadow())return;
+        projected=false;
+        if(!allowed(mc,p)){clear();return;}
         var stack=ActiveGun.stackOf(p);
         if(!ordinary(stack)){clear();return;}
         float partial=(float)event.getPartialTick();
@@ -160,26 +199,32 @@ public final class PointingReticle extends SimpleJsonResourceReloadListener {
         boolean directional=MuzzleOrigin.Rule.POINTING.enabled(mc.level);
         bind(p,stack,mode,directional,lean);
         long now=System.nanoTime();
-        double dt=last==0?0:(now-last)*1e-9;
-        if(hold&&!directional){
+        // A stall is not a weapon change. Bound the integration step, including the prone layer.
+        double dt=last==0?0:Math.min(.05,(now-last)*1e-9);
+        if(!directional){
             offset=Offset.ZERO;
-        }else if(!hold&&(dt>.25||dt<=0)){
-            motion.reset(p.onGround(),side,lean);offset=Offset.ZERO;
+        }else if(!hold&&dt<=0){
+            yaw=y;pitch=x;last=now;
+            return;
         }else{
             double speed=Math.clamp(Math.hypot(p.getX()-p.xo,p.getZ()-p.zo)*4,0,1.6);
             double rise=Math.clamp((p.getY()-p.yo)*3,-1,1);
             var bounds=hold?limits(stack):Offset.ZERO;
-            offset=motion.step(active,stance(p),Math.min(dt,.25),Mth.wrapDegrees(y-yaw),x-pitch,speed,side,rise,p.onGround(),lean,
-                    Math.clamp(ClientEventHandler.zoomTime,0,1),FOLLOW.get()*.01,MOTION.get()*.01,
-                    IDLE.get()*.01*dev.junran.projectiles.client.SharedStamina.sway(p),breath,
+            // Hip spread controls the extra movement/idle layer. Turn lag and retained aim are independent.
+            double zoomWeight=Math.clamp(ClientEventHandler.zoomTime,0,1);
+            // The motion layer already applies the ADS reduction. Keep the fully aimed result identical.
+            double environment=MuzzleOrigin.Rule.HIP_SPREAD.enabled(mc.level)?1:.15/(1-.85*zoomWeight);
+            offset=motion.step(active,stance(p),dt,Mth.wrapDegrees(y-yaw),x-pitch,speed,side,rise,p.onGround(),lean,
+                    zoomWeight,FOLLOW.get()*.01,MOTION.get()*.01*environment,
+                    IDLE.get()*.01*environment*dev.junran.projectiles.client.SharedStamina.sway(p),breath,
                     hold,bounds.x(),bounds.y(),ClientEventHandler.zoom);
             double ground=dev.junran.projectiles.client.ProneTurn.aimWeight(p,(float)event.getPartialTick());
             offset=motion.groundTurn(offset,ground,dt,Mth.wrapDegrees(y-yaw),x-pitch,
-                    active.follow()*.01*FOLLOW.get()*.01,Math.clamp(ClientEventHandler.zoomTime,0,1),hold);
+                    active.follow()*.01*FOLLOW.get()*.01,zoomWeight,hold);
         }
         double dx=dev.junran.projectiles.client.FastRunView.sway(p,partial,false);
         double dy=dev.junran.projectiles.client.FastRunView.sway(p,partial,true);
-        if(dx!=0||dy!=0)offset=new Offset(offset.x()+dx,offset.y()+dy);
+        if(directional&&(dx!=0||dy!=0))offset=new Offset(offset.x()+dx,offset.y()+dy);
         yaw=y;pitch=x;last=now;
         // Paired fire has its own input channel, including bursts timed on the server.
         if(pairedTick!=p.tickCount&&directional&&DualPistols.paired(p)){
@@ -215,13 +260,9 @@ public final class PointingReticle extends SimpleJsonResourceReloadListener {
         float baseYaw=reported.workshop$reportedYaw();
         var view=Vec3.directionFromRotation(reported.workshop$reportedPitch(),baseYaw);
         var nativeAim=nativeDirection(view,DualPistols.paired(owner));
-        // Keep an explicit SBW model direction. Otherwise AUTO is a local preview:
-        // use exactly the same render-frame offset as the view model, never the
-        // difference between the last movement packet and this frame's camera.
-        if(!directional&&nativeAim!=view)return new Sample(null,nativeAim);
+        if(!directional)return new Sample(null,nativeAim);
         var drift=new MuzzleOrigin.Drift(GunData.from(stack).getUuid(),off,(float)offset.x(),(float)offset.y());
         var rendered=drift.direction(Vec3.directionFromRotation(pitch,yaw).normalize(),yaw);
-        if(!directional)return new Sample(null,rendered);
         var forward=nativeAim.normalize();
         var packet=drift.relativeTo(rendered,forward,baseYaw);
         return new Sample(packet,packet.applied(forward,view,baseYaw));
@@ -240,7 +281,7 @@ public final class PointingReticle extends SimpleJsonResourceReloadListener {
         boolean off=stack==owner.getOffhandItem();
         // A long frame can expire the server's render sample while the player
         // still sees this frame. Send its validated transform alongside the input.
-        var socket=displaySocket(mc,stack,off);
+        var socket=displaySocket(mc,stack,off,false);
         if(socket!=null)net.neoforged.neoforge.network.PacketDistributor.sendToServer(socket);
         send(stack,off);
     }
@@ -252,15 +293,15 @@ public final class PointingReticle extends SimpleJsonResourceReloadListener {
         matrices.mulPose(Axis.YP.rotationDegrees((float)-offset.x()));
         matrices.mulPose(Axis.XP.rotationDegrees((float)-offset.y()));
     }
-    private static MuzzleOrigin.Socket displaySocket(Minecraft mc,ItemStack stack,boolean off){
+    private static MuzzleOrigin.Socket displaySocket(Minecraft mc,ItemStack stack,boolean off,boolean preview){
         if(!MuzzleOrigin.Rule.POINTING.enabled(mc.level)||!MuzzleOrigin.enabled(mc.level,ClientEventHandler.zoom)
                 ||CrematorPack.isGun(stack)||WorkshopAbilities.raised(owner,stack)
                 ||stack.is(SpearLoading.SINGLE_SHAFT)||dev.junran.projectiles.BowShaftRules.bocek(stack))return null;
-        return ModelSocket.latest(owner,stack,off);
+        return preview?ModelSocket.preview(owner,stack,off):ModelSocket.latest(owner,stack,off);
     }
     private static Vec3 displayRay(Minecraft mc,ItemStack stack,boolean off,Vec3 direction){
         // An unsynchronised animation, a custom origin, or open sky has no known contact.
-        var socket=displaySocket(mc,stack,off);
+        var socket=displaySocket(mc,stack,off,true);
         if(socket==null)return direction;
         var camera=mc.gameRenderer.getMainCamera().getPosition();
         // The view sample has already incorporated this frame's mouse input. The
@@ -282,9 +323,8 @@ public final class PointingReticle extends SimpleJsonResourceReloadListener {
                 &&GunResource.compute(s).hideCrosshairWhenZoom)return true;
         var mode=RETICLE_MODE.get();
         if(mode==ReticleMode.HIDDEN)return true;
-        // A blocked HOLD has no independent direction. Never project the last network
-        // rotation as a free-aim ring: between ticks it moves backwards and snaps to zero.
-        if(RETURN_MODE.get()==ReturnMode.HOLD&&!MuzzleOrigin.Rule.POINTING.enabled(mc.level))
+        // Never show an unsent offset when the world disables directional fire.
+        if(!MuzzleOrigin.Rule.POINTING.enabled(mc.level))
             mode=ReticleMode.FIXED;
         var pose=g.pose();
         pose.pushPose();
@@ -297,14 +337,24 @@ public final class PointingReticle extends SimpleJsonResourceReloadListener {
                 cross(g,1,0xff000000|CROSS_RGB.get());
             }
             if(mode!=ReticleMode.FIXED){
-                if(projected&&owner==mc.player&&world==mc.level){
-                    boolean off=s==owner.getOffhandItem();
-                    var dir=displayRay(mc,s,off,sample(s,off).direction());
-                    // Both the fallback direction and the camera-relative contact use w=0.
-                    var clip=worldToClip.transform(new Vector4f((float)dir.x,(float)dir.y,(float)dir.z,0));
-                    if(!clip.isFinite()||clip.w<=0)return true;
-                    pose.translate(width*.5*clip.x/(clip.w*unit),-height*.5*clip.y/(clip.w*unit),0);
+                if(owner!=mc.player||world!=mc.level)return true;
+                boolean off=s==owner.getOffhandItem();
+                int hand=off?1:0;
+                var gun=GunData.from(s).getUuid();
+                var view=mc.options.getCameraType();
+                var point=rings[hand];
+                if(projected){
+                    var shot=sample(s,off).direction();
+                    var dir=displayRay(mc,s,off,shot);
+                    // displayRay returns the input vector when there is no wall contact.
+                    var axis=worldToClip.transform(new Vector4f((float)shot.x,(float)shot.y,(float)shot.z,0));
+                    var clip=dir==shot?axis:worldToClip.transform(new Vector4f((float)dir.x,(float)dir.y,(float)dir.z,0));
+                    if(clip.isFinite()&&clip.w>0&&axis.isFinite()&&axis.w>0)
+                        rings[hand]=point=RingPoint.track(point,gun,slot,owner.tickCount,view,dir!=shot,
+                                GunData.from(s).reloading(),axis.x/axis.w,axis.y/axis.w,clip.x/clip.w,clip.y/clip.w);
                 }
+                if(point==null||!point.usable(gun,owner.getInventory().selected,owner.tickCount,view))return true;
+                pose.translate(width*.5*point.x/unit,-height*.5*point.y/unit,0);
                 ring(g,10,6,0x96000000);
                 ring(g,9,7,0xff000000|RING_RGB.get());
             }

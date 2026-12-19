@@ -144,7 +144,8 @@ public final class ShieldFirstPerson {
         var slide=dev.junran.projectiles.client.ParkourBridge.slideHand(p);
         // Both items still render at their normal sockets. Only the operating hand draws skin.
         if(slide!=null&&live.gunHand!=slide)return true;
-        boolean helper=slide==null&&authored==HumanoidArm.LEFT && dev.junran.gunworkshop.PairReload.loadingHand(p)==live.gunHand;
+        boolean helper=slide==null&&authored==HumanoidArm.LEFT && (dev.junran.gunworkshop.PairReload.loadingHand(p)==live.gunHand
+                || GunHandling.soloOffhand(p) && GunData.from(p.getOffhandItem()).reloading());
         if(authored==HumanoidArm.RIGHT || helper){
             pose.pushPose();
             try{

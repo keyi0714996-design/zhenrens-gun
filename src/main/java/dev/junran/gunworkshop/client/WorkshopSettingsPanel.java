@@ -20,7 +20,6 @@ import java.util.function.*;
 /** Loaded only by clients with YACL. Values are live; closing never replays a stale server value. */
 final class WorkshopSettingsPanel {
     private static final String KEY="junran_gun_workshop.panel.";
-    private static final ResourceLocation HOLE_IMAGE=ResourceLocation.parse("junran_gun_workshop:textures/gui/settings/block_holes.png");
     private static Component text(String key){return Component.translatable(KEY+key);}
     private static boolean inWorld(){return Minecraft.getInstance().player!=null && Minecraft.getInstance().getConnection()!=null;}
     private static boolean mayChangeRecoil(){return inWorld() && Minecraft.getInstance().player.getPersistentData().getBoolean("JunranCanSetRecoil");}
@@ -89,7 +88,7 @@ final class WorkshopSettingsPanel {
                         .formatValue(v->Component.literal(v+"%"))).build();
     }
     private static Live worldRule(MuzzleOrigin.Rule rule){
-        return new Live(rule.initial,()->rule.enabled(Minecraft.getInstance().level),
+        return new Live(rule.defaultOn(),()->rule.enabled(Minecraft.getInstance().level),
                 v->PacketDistributor.sendToServer(rule.set(v)),WorkshopSettingsPanel::mayChangeOrigin);
     }
     private static ConfigCategory pointing(Option<Boolean> directional,Option<Boolean> hipSpread){
@@ -100,12 +99,11 @@ final class WorkshopSettingsPanel {
                 .description(OptionDescription.of(text("desc.response")))
                 .binding(WorkshopOptions.ReturnMode.AUTO,behavior::get,v->{
                     behavior.set(v);behavior.save();
-                    if(inWorld())MuzzleOrigin.syncPreference(Minecraft.getInstance().level);
                 })
                 .controller(o->dev.isxander.yacl3.api.controller.EnumControllerBuilder.create(o).enumClass(WorkshopOptions.ReturnMode.class)
                         .formatValue(v->{
                             var level=Minecraft.getInstance().level;
-                            if(v==WorkshopOptions.ReturnMode.HOLD&&level!=null&&!MuzzleOrigin.inherits(level)
+                            if(v==WorkshopOptions.ReturnMode.HOLD&&level!=null
                                     &&!MuzzleOrigin.Rule.POINTING.enabled(level))return text("response.paused");
                             return text("response."+v.name());
                         })).build();
@@ -149,7 +147,7 @@ final class WorkshopSettingsPanel {
         return ButtonOption.createBuilder().name(name).text(provider.unavailableReason()).available(false)
                 .action((YACLScreen ignored)->{}).build();
     }
-    private static ConfigCategory links(Option<Boolean> bore){
+    private static ConfigCategory links(){
         var page=ConfigCategory.createBuilder().name(text("page.links")).tooltip(text("hint.links"));
         var parkour=Component.translatable("junran.link.parkour");
         if(LinkProvider.PARCOOL.available()){
@@ -157,7 +155,6 @@ final class WorkshopSettingsPanel {
                     .description(OptionDescription.of(Component.translatable("junran.link.parkourHint",LinkProvider.PARCOOL.version())))
                     .action(ParkourSettings::open).build());
         }else page.option(unavailable(parkour,LinkProvider.PARCOOL));
-        page.option(bore!=null?bore:unavailable(text("option.holes"),LinkProvider.HOLES));
         if(LinkProvider.PHOTON.available()){
             var photon=new Live(true,WorkshopOptions.PHOTON_CREMATOR::get,
                     v->{WorkshopOptions.PHOTON_CREMATOR.set(v);WorkshopOptions.PHOTON_CREMATOR.save();},LinkProvider.PHOTON::available);
@@ -171,23 +168,23 @@ final class WorkshopSettingsPanel {
     }
     static Screen open(Screen parent){
         if(inWorld()){
-            if(LinkProvider.HOLES.available())PacketDistributor.sendToServer(new BlockHoles.Request(-1));
+            PacketDistributor.sendToServer(new BlockHoles.Request(-1));
             PacketDistributor.sendToServer(new WorkshopRecoilOption.Request(-1));
             PacketDistributor.sendToServer(new MuzzleOrigin.Request(0));
         }
         var physical=new Live(false,()->inWorld() && WorkshopAbilities.physical(Minecraft.getInstance().player),
                 v->PacketDistributor.sendToServer(new WorkshopAbilities.Supply(v)),WorkshopSettingsPanel::inWorld);
         var magazines=new Live(false,()->inWorld()&&dev.junran.gunworkshop.BoxMagazine.enabled(Minecraft.getInstance().player),v->PacketDistributor.sendToServer(new dev.junran.gunworkshop.BoxMagazine.Setting(v)),WorkshopSettingsPanel::inWorld);
-        var holes=LinkProvider.HOLES.available()?new Live(false,()->(LinkProvider.holeFlags()&4)!=0,
-                v->PacketDistributor.sendToServer(new BlockHoles.Request(v?1:0)),LinkProvider::canEditImpact):null;
+        var holes=new Live(BlockHoles.DEFAULT_ENABLED,()->(LinkProvider.holeFlags()&4)!=0,
+                v->PacketDistributor.sendToServer(new BlockHoles.Request(v?1:0)),LinkProvider::canEditImpact);
         var sidebar=new Live(true,WorkshopOptions.PACK_SIDEBAR::get,v->{WorkshopOptions.PACK_SIDEBAR.set(v);WorkshopOptions.PACK_SIDEBAR.save();},()->true);
         var recoil=new Live(false,()->inWorld()&&WorkshopRecoilOption.enabled(Minecraft.getInstance().level),
                 v->PacketDistributor.sendToServer(new WorkshopRecoilOption.Request(v?1:0)),WorkshopSettingsPanel::mayChangeRecoil);
         var grades=new Live(false,WorkshopOptions.PACK_GRADES::get,v->{WorkshopOptions.PACK_GRADES.set(v);WorkshopOptions.PACK_GRADES.save();},WorkshopOptions.PACK_SIDEBAR::get);
         var ammo=option("ammo",physical,WorkshopSettingsPanel::inWorld,v->text(!inWorld()?"state.enter":v?"supply.inventory":"supply.native"),
                 OptionDescription.of(text("desc.ammo")));
-        var bore=holes==null?null:option("holes",holes,LinkProvider::canEditImpact,v->text("state."+holeStatus(v)),
-                OptionDescription.createBuilder().text(text("desc.holes"),text("desc.provider"),text("desc.access")).image(HOLE_IMAGE,448,252).build());
+        var bore=option("holes",holes,LinkProvider::canEditImpact,v->text("state."+holeStatus(v)),
+                OptionDescription.createBuilder().text(text("desc.holes"),text("desc.provider"),text("desc.access")).build());
         Function<Boolean,Component> toggle=v->Component.translatable(v?"options.on":"options.off");
         BooleanSupplier boxOn=()->inWorld()&&dev.junran.gunworkshop.BoxMagazine.enabled(Minecraft.getInstance().player);
         var fastState=new Live(true,()->inWorld()&&dev.junran.gunworkshop.BoxMagazine.fast(Minecraft.getInstance().player),v->PacketDistributor.sendToServer(new dev.junran.gunworkshop.BoxMagazine.Packing(v)),boxOn);
@@ -262,7 +259,11 @@ final class WorkshopSettingsPanel {
                 .category(pointing(directionOption,spreadOption))
                 .category(ConfigCategory.createBuilder().name(text("page.ui")).tooltip(text("hint.ui"))
                         .group(group("creative",rail,rarity)).build())
-                .category(links(bore)).category(bridgePage.build());
+                .category(ConfigCategory.createBuilder().name(text("group.holes")).option(bore)
+                        .option(ButtonOption.createBuilder().name(Component.translatable("junran.link.impact"))
+                            .text(Component.translatable("junran.link.open")).available(inWorld())
+                            .action((YACLScreen screen)->Minecraft.getInstance().setScreen(new ImpactSettings(screen))).build()).build())
+                .category(links()).category(bridgePage.build());
         if(editors!=null)builder.category(ConfigCategory.createBuilder().name(Component.literal("枪包制作"))
                 .option(ButtonOption.createBuilder().name(Component.literal("枪包快速制作器")).text(Component.literal("打开制作台"))
                         .description(OptionDescription.of(Component.literal("创建本地工程，或编辑已经安装的卓越与 TaCZ 导入武器。")))
@@ -273,7 +274,7 @@ final class WorkshopSettingsPanel {
                 guideLength.setAvailable((!inWorld()||limit>0)&&WorkshopOptions.SHOW_THROW_PATH.get());
                 tactics.sync();tactical.setAvailable(inWorld());fallToggle.sync();lifetime.setAvailable(WorkshopOptions.VISUAL_MAG.get());
                 ammo.setAvailable(inWorld());rarity.setAvailable(WorkshopOptions.PACK_SIDEBAR.get());
-                if(bore!=null){bore.setAvailable(LinkProvider.canEditImpact());holes.sync();}
+                bore.setAvailable(LinkProvider.canEditImpact());holes.sync();
                 push.setAvailable(mayChangeRecoil());
                 hip.sync();ads.sync();hipOption.setAvailable(mayChangeOrigin());adsOption.setAvailable(mayChangeOrigin());
                 direction.sync();spread.sync();directionOption.setAvailable(mayChangeOrigin());spreadOption.setAvailable(mayChangeOrigin());

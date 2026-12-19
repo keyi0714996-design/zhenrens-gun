@@ -1,0 +1,33 @@
+{
+  "idle": {"main": [-16.0, 22.0, 8.0], "support": [-28.0, -5.0, 5.0]},
+  "reload": [
+    {"at": 0.3,  "arms": {"main": [-12.0, 27.0, 11.0], "support": [-22.0, -2.0,  7.0]}, "elbows": null},
+    {"at": 0.6,  "arms": {"main": [-8.0,  32.0, 14.0], "support": [-18.0,  1.0,  9.0]}, "elbows": null},
+    {"at": 0.85, "arms": {"main": [-11.0, 28.0, 10.0], "support": [-21.0, -3.0,  6.0]}, "elbows": null},
+    {"at": 1.0,  "arms": {"main": [-16.0, 22.0,  8.0], "support": [-28.0, -5.0,  5.0]}, "elbows": null}
+  ],
+  "proneReload": [
+    {"at": 0.3,  "arms": {"main": [-10.0, 18.0,  6.0], "support": [-18.0, -4.0,  4.0]}, "elbows": null},
+    {"at": 0.6,  "arms": {"main": [-6.0,  22.0,  9.0], "support": [-14.0, -1.0,  6.0]}, "elbows": null},
+    {"at": 0.85, "arms": {"main": [-8.0,  19.0,  6.0], "support": [-16.0, -3.0,  4.0]}, "elbows": null},
+    {"at": 1.0,  "arms": {"main": [-12.0, 16.0,  5.0], "support": [-20.0, -5.0,  3.0]}, "elbows": null}
+  ],
+  "fire": [
+    {"at": 0.07, "arms": {"main": [-14.0, 19.0,  6.0], "support": [-25.0, -5.0,  4.0]}, "elbows": null},
+    {"at": 1.0,  "arms": {"main": [-16.0, 22.0,  8.0], "support": [-28.0, -5.0,  5.0]}, "elbows": null}
+  ],
+  "fireTicks": 10.0,
+  "prone": {"main": [-12.0, 16.0, 5.0], "support": [-20.0, -5.0, 3.0]},
+  "gripBones": {}, "proneLegs": {},
+  "worldClips": {"idle": "idle", "empty": "idle", "reload": "reload", "fire": "shoot"},
+  "heldRig": {
+    "length": 0.0, "standingYaw": 5.0,
+    "stock": "oem_stock_standard", "tip": "muzzle_pos", "top": "iron_view",
+    "trigger": "righthand_pos", "forearm": "lefthand_pos",
+    "standing": {"axis": [0.0, 0.14, 0.9901], "up": [0.0, 1.0, 0.0], "offset": [0.0, 1.5, 0.5],
+      "shoulderLead": 1.0, "mainElbow": [1.5, 7.5, -1.0], "supportElbow": [-2.0, 8.0, 2.5], "groundDrop": 0.0},
+    "prone": {"axis": [0.0, 0.0, 1.0], "up": [0.0, 1.0, 0.0], "offset": [0.0, -1.0, 0.5],
+      "shoulderLead": 0.5, "mainElbow": [1.5, 5.0, -1.0], "supportElbow": [-2.0, 5.5, 2.0], "groundDrop": 3.0}
+  },
+  "holdSupportOnReload": false
+}

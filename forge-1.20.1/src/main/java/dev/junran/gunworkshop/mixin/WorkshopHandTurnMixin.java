@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.ItemInHandRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.Slice;
+import dev.junran.gunworkshop.client.PointingReticle;
 
 @Mixin(ItemInHandRenderer.class)
 abstract class WorkshopHandTurnMixin {
@@ -17,7 +17,9 @@ abstract class WorkshopHandTurnMixin {
         float amount=dev.junran.projectiles.client.ParkourBridge.progress(player,partial);
         if(amount>=1)return;
         boolean prone=dev.junran.projectiles.client.ProneTurn.aimWeight(player,partial)>0;
-        if(amount>0||prone)pose.pushPose();
+        boolean steering=PointingReticle.steersHands();
+        if(amount>0||prone||steering)pose.pushPose();
+        if(steering)PointingReticle.pose(pose);
         if(prone)dev.junran.projectiles.client.ProneTurn.hands(player,partial,pose);
         if(amount>0){
             float fold=dev.junran.projectiles.client.ParkourBridge.rollWeight(player,partial);
@@ -26,7 +28,7 @@ abstract class WorkshopHandTurnMixin {
             if(fold>0)pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(side*24f*fold));
         }
         try{original.call(partial,pose,buffers,player,light);}
-        finally{if(amount>0||prone)pose.popPose();}
+        finally{if(amount>0||prone||steering)pose.popPose();}
     }
     @org.spongepowered.asm.mixin.injection.Inject(method="renderHandsWithItems",at=@At("HEAD"),cancellable=true)
     private void workshop$pairedHands(float partial,com.mojang.blaze3d.vertex.PoseStack pose,net.minecraft.client.renderer.MultiBufferSource.BufferSource buffers,
@@ -45,6 +47,10 @@ abstract class WorkshopHandTurnMixin {
             }
             return;
         }
+        if(dev.junran.gunworkshop.GunHandling.soloOffhand(p)){
+            dev.junran.gunworkshop.client.ShieldFirstPerson.gun(p,net.minecraft.world.InteractionHand.MAIN_HAND,pose,buffers,light,partial,new org.joml.Vector3f());
+            buffers.endBatch();ci.cancel();return;
+        }
         if(dev.junran.gunworkshop.client.MagazineHands.drawFirst(p,partial,pose,buffers,light)||dev.junran.gunworkshop.client.DualPistolView.draw(p,partial,pose,buffers,light))ci.cancel();
     }
     // Vanilla compares the view to interpolated xBob/yBob. Feed it the same
@@ -57,11 +63,11 @@ abstract class WorkshopHandTurnMixin {
     private float workshop$groundYaw(float angle,float pt){
         return ProneTurn.view(net.minecraft.client.Minecraft.getInstance().player,angle,pt,false);
     }
-    // Vanilla applies the lag between camera yaw and arm yaw before SBW renders the gun.
+    // Vanilla applies pitch, then yaw. Directional mode has already added both above.
     @ModifyArg(method="renderHandsWithItems", index=0,
-            slice=@Slice(from=@At(value="INVOKE", target="Lnet/minecraft/client/player/LocalPlayer;getViewYRot(F)F")),
-            at=@At(value="INVOKE", target="Lcom/mojang/math/Axis;rotationDegrees(F)Lorg/joml/Quaternionf;", ordinal=0))
-    private float workshop$steadyYaw(float degrees) {
-        return SinglePistolView.steadyTurn() ? 0f : degrees;
-    }
+            at=@At(value="INVOKE", target="Lcom/mojang/math/Axis;rotationDegrees(F)Lorg/joml/Quaternionf;",ordinal=0))
+    private float workshop$steadyPitch(float degrees){return PointingReticle.steersHands()?0f:degrees;}
+    @ModifyArg(method="renderHandsWithItems", index=0,
+            at=@At(value="INVOKE", target="Lcom/mojang/math/Axis;rotationDegrees(F)Lorg/joml/Quaternionf;",ordinal=1))
+    private float workshop$steadyYaw(float degrees){return PointingReticle.steersHands()||SinglePistolView.steadyTurn()?0f:degrees;}
 }

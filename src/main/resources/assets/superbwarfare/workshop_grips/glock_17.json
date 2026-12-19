@@ -1,7 +1,3 @@
 {
-  "main": "qiangshen",
-  "support": "qiangshen",
-  "poseTemplate": "pistol",
-  "length": 8.35,
-  "sizeBone": "huatao"
+  "stock": "root"
 }

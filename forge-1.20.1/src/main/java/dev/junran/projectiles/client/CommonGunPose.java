@@ -164,10 +164,43 @@ public final class CommonGunPose {
         return !actor.isPassenger()&&!actor.isSleeping()&&!actor.isSwimming()&&!actor.isFallFlying()
                 &&!actor.isAutoSpinAttack()&&actor.isAlive();
     }
+    // Match the front camera only after the grip and shoulder solvers have consumed
+    // the original head pose. Never rotate the simulation, weapon or other players.
+    public static void faceFrontCamera(LivingEntity actor,PlayerModel<?> model,float partial) {
+        var mc=net.minecraft.client.Minecraft.getInstance();
+        if(actor!=mc.player || actor!=mc.getCameraEntity() || mc.screen!=null ||
+                mc.options.getCameraType()!=net.minecraft.client.CameraType.THIRD_PERSON_FRONT ||
+                !canTurn(actor) || actor.getSwimAmount(partial)>0 || actor.isVisuallySwimming() ||
+                ParkourBridge.active(actor))return;
+        var profile=WorkshopPoses.profile(actor.getMainHandItem());
+        float root=profile!=null && profile.heldRig()!=null && ShieldCarry.pairedShieldHand(actor)==null
+                ?HeldWeaponRig.bodyYaw(actor,partial)
+                :Mth.rotLerp(partial,actor.yBodyRotO,actor.yBodyRot)+aimTurn(actor,partial);
+        float facing=mc.gameRenderer.getMainCamera().getYRot()-180f;
+        float target=Mth.wrapDegrees(facing-root)*Mth.DEG_TO_RAD;
+        var head=model.head;
+        var rot=new Quaternionf().rotationZYX(head.zRot,head.yRot,head.xRot);
+        var forward=new Vector3f(0,0,-1).rotate(rot);
+        if(forward.x*forward.x+forward.z*forward.z<1e-5f)return;
+        float current=(float)Math.atan2(-forward.x,-forward.z);
+        var angles=GripContact.eulerZYX(new Quaternionf().rotationY(target-current).mul(rot));
+        head.setRotation(angles.x,angles.y,angles.z);
+        model.hat.copyFrom(head);
+    }
+    // The root and the shoulder solver must use the same wrapped angle. setupAnim may have
+    // already wrapped or replaced its head angle, especially at the +/-180 degree seam.
+    private static float lookYaw(LivingEntity actor,float partial){
+        float head=actor==net.minecraft.client.Minecraft.getInstance().player && !ParkourBridge.active(actor)
+                &&actor.getSwimAmount(partial)==0 ?actor.getViewYRot(partial):Mth.rotLerp(partial,actor.yHeadRotO,actor.yHeadRot);
+        return Mth.wrapDegrees(head-Mth.rotLerp(partial,actor.yBodyRotO,actor.yBodyRot));
+    }
+    public static float shoulderYaw(LivingEntity actor,float partial,float original){
+        if(!canTurn(actor))return original;
+        return Mth.wrapDegrees(lookYaw(actor,partial)-aimTurn(actor,partial))*Mth.DEG_TO_RAD;
+    }
     public static float aimTurn(LivingEntity actor,float partial){
         if(!canTurn(actor))return 0;
-        float look=Mth.wrapDegrees(Mth.rotLerp(partial,actor.yHeadRotO,actor.yHeadRot)
-                -Mth.rotLerp(partial,actor.yBodyRotO,actor.yBodyRot));
+        float look=lookYaw(actor,partial);
         var shield=ShieldCarry.pairedShieldHand(actor);
         if(shield!=null)return AimStance.turn(look,AimStance.SHIELD_YAW);
         if(dev.junran.gunworkshop.DualPistols.paired(actor))return AimStance.turn(look,12f);
@@ -228,7 +261,9 @@ public final class CommonGunPose {
             return false;
         }
         var motion=ShieldCarry.pairedShieldHand(actor)==null?TacticalBody.begin(actor,model,partial):null;
-        model.head.yRot-=aimTurn(actor,partial)*Mth.DEG_TO_RAD;
+        model.head.yRot=shoulderYaw(actor,partial,model.head.yRot);
+        if(canTurn(actor)&&!ParkourBridge.active(actor)&&actor.getSwimAmount(partial)==0&&model.attackTime<=0)
+            model.body.yRot=0;
         model.hat.copyFrom(model.head);
         var held=GunHandling.heldStack(actor);
         var profile=ModelGrip.profile(held);
@@ -329,7 +364,7 @@ public final class CommonGunPose {
         if(!shield && dev.junran.gunworkshop.BallisticShields.isShield(otherItem))otherItem=ItemStack.EMPTY;
         boolean occupied=!otherItem.isEmpty() && !shield && loadingHand==null && !dev.junran.gunworkshop.AmmoStrip.moving(actor);
         float flourish=dev.junran.gunworkshop.WorkshopAbilities.flourish(actor,stack,partial);
-        boolean single=pistol && (loadingHand!=null || flourish>0 || shield)
+        boolean single=GunHandling.soloOffhand(actor) || pistol && (loadingHand!=null || flourish>0 || shield)
                 || mode==SINGLE || pistol && occupied
                 || mode==AUTO && oneHand(stack) && (occupied || (pistol&&draft==null&&GunHandling.hasGripChoice(stack)
                     ?GunHandling.singleReady(actor):WorldPoseSize.single(stack,pistol && GunHandling.singleReady(actor))));
